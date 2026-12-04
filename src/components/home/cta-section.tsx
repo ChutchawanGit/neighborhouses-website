@@ -2,88 +2,71 @@
 
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ArrowRight, Phone, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Phone, ShieldCheck } from "lucide-react";
 
 export function CTASection() {
   return (
-    <section className="py-16 md:py-24">
+    <section className="bg-[#F4F1E9] text-[#2B2B26] py-16 md:py-24">
       <div className="container">
-        {/* Oasel Dusk Mode Contrast Card */}
-        <div className="relative rounded-4xl p-8 sm:p-12 md:p-16 overflow-hidden bg-[#1b150f] text-[#f7efe1] border border-[#ffeccd]/15 shadow-2xl">
-          {/* Ambient Diffused Glow */}
-          <div className="absolute top-0 right-0 w-[500px] h-[300px] bg-gradient-to-b from-[#c8f94a]/15 via-transparent to-transparent rounded-full blur-[80px] pointer-events-none" />
+        <div className="rounded-3xl bg-[#FAF8F2] border border-[#E0DCD1] p-8 sm:p-12 md:p-16 shadow-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5E6C5B] mb-3">
+                PRIVATE CONSULTATION
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#2B2B26] leading-[1.2] mb-4">
+                วางแผนระบบบ้านอัจฉริยะกับทีมวิศวกร
+                <span className="block mt-1 font-serif italic font-normal text-[#5E6C5B]">
+                  สำรวจหน้างานและให้คำปรึกษาฟรี ไม่มีข้อผูกมัด
+                </span>
+              </h2>
+              <p className="text-sm sm:text-base text-[#5A5A52] leading-relaxed max-w-2xl mb-6">
+                ไม่ว่าบ้านของคุณกำลังอยู่ในขั้นตอนเขียนแบบ ก่อสร้าง หรือรีโนเวท
+                ทีมวิศวกรของเราพร้อมช่วยตรวจแบบไฟฟ้า วางผังระบบ และประเมินงบประมาณที่เหมาะสมให้คุณ
+              </p>
 
-          <div className="relative z-10 max-w-3xl">
-            {/* Eyebrow Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#c8f94a] text-[10px] font-bold tracking-widest uppercase mb-6">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>PRIVATE CONSULTATION // BESPOKE AUDIT</span>
+              <div className="flex flex-wrap items-center gap-3.5">
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-full bg-[#162A2B] text-[#FDFCF7] hover:bg-[#1E3738] px-7 py-6 h-auto text-sm font-semibold"
+                >
+                  <Link href="/contact" className="inline-flex items-center gap-2">
+                    <span>นัดหมายสำรวจหน้างานฟรี</span>
+                    <ArrowRight className="w-4 h-4 text-[#E5E3BC]" />
+                  </Link>
+                </Button>
+
+                <a
+                  href="tel:021234567"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#162A2B]/25 hover:bg-[#F4F1E9] text-[#162A2B] text-sm font-medium transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-[#5E6C5B]" />
+                  <span>โทร 02-123-4567</span>
+                </a>
+              </div>
             </div>
 
-            {/* Headline */}
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-white mb-5 leading-tight">
-              พร้อมเปลี่ยนบ้านของคุณสู่
-              <span className="block mt-1 font-normal text-[#e7dbc6]">
-                คฤหาสน์อัจฉริยะมาตรฐานสถาปัตยกรรมแล้วหรือยัง?
-              </span>
-            </h2>
-
-            {/* Description */}
-            <p className="text-sm sm:text-base text-[#cdbea6] font-normal leading-relaxed mb-8 max-w-xl">
-              ทีมนักออกแบบและวิศวกร Smart Home ของเราพร้อมเข้าสำรวจหน้างาน ให้คำปรึกษา และวางผังระบบเฉพาะสำหรับบ้านของคุณโดยไม่มีค่าใช้จ่าย
-            </p>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4">
-              <Button
-                asChild
-                size="lg"
-                className="rounded-full bg-[#c8f94a] text-[#121c00] hover:bg-[#bcf236] px-8 py-6 text-sm font-bold tracking-wide shadow-lg shadow-[#c8f94a]/25 transition-all"
-              >
-                <Link href="/contact" className="flex items-center gap-2">
-                  <span>นัดหมายสำรวจหน้างานฟรี</span>
-                  <ArrowRight className="w-4 h-4 text-[#121c00]" />
-                </Link>
-              </Button>
-
-              <a
-                href="tel:021234567"
-                className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white text-xs font-semibold tracking-wide transition-all"
-              >
-                <Phone className="w-4 h-4 text-[#c8f94a]" />
-                <span>โทรปรึกษาด่วน 02-123-4567</span>
-              </a>
-            </div>
-
-            {/* Bottom 3 Trust Tiles in Dusk mode */}
-            <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-[#c8f94a] shrink-0">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
+            <div className="lg:col-span-4 lg:border-l lg:border-[#E0DCD1] lg:pl-8 space-y-4">
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-[#5E6C5B] shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-xs font-semibold text-white">อุปกรณ์แท้ 100%</p>
-                  <p className="text-[11px] text-[#cdbea6]">รับประกันศูนย์ไทย 5 ปี</p>
+                  <p className="text-sm font-semibold text-[#2B2B26]">อุปกรณ์แท้ศูนย์ไทย 100%</p>
+                  <p className="text-xs text-[#5A5A52] mt-0.5">รับประกันอุปกรณ์และงานติดตั้งสูงสุด 5 ปี</p>
                 </div>
               </div>
-
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-[#c8f94a] shrink-0">
-                  <Sparkles className="w-4 h-4" />
-                </div>
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-[#5E6C5B] shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-xs font-semibold text-white">งานติดตั้งประณีต</p>
-                  <p className="text-[11px] text-[#cdbea6]">ช่างสถาปัตยกรรมเฉพาะทาง</p>
+                  <p className="text-sm font-semibold text-[#2B2B26]">ส่งมอบแบบ As-Built Drawing</p>
+                  <p className="text-xs text-[#5A5A52] mt-0.5">มีเอกสารผังวงจรครบถ้วน ดูแลต่อได้ในระยะยาว</p>
                 </div>
               </div>
-
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-[#c8f94a] shrink-0">
-                  <Phone className="w-4 h-4" />
-                </div>
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-[#5E6C5B] shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-xs font-semibold text-white">On-Site Support</p>
-                  <p className="text-[11px] text-[#cdbea6]">ดูแลถึงที่พักตลอดสัญญา</p>
+                  <p className="text-sm font-semibold text-[#2B2B26]">ไม่มีค่าบริการรายเดือน</p>
+                  <p className="text-xs text-[#5A5A52] mt-0.5">ระบบ Local-First ทำงานเสถียรในบ้านของคุณเอง</p>
                 </div>
               </div>
             </div>

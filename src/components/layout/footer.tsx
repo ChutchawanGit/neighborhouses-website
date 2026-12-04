@@ -2,61 +2,67 @@ import Link from "next/link";
 import { ShieldCheck, Phone, Mail, MapPin } from "lucide-react";
 
 const companyLinks = [
-  { name: "Overview (หน้าแรก)", href: "/" },
-  { name: "Tiered Packages (แพ็คเกจติดตั้ง)", href: "/packages" },
-  { name: "All Services (บริการทั้งหมด)", href: "/services" },
-  { name: "Estate Showcase (ผลงานจริง)", href: "/projects" },
-  { name: "Cost Estimator (คำนวณราคา)", href: "/calculator" },
-  { name: "About Studio (เกี่ยวกับเรา)", href: "/about" },
+  { name: "หน้าแรก", href: "/" },
+  { name: "แพ็คเกจติดตั้ง", href: "/packages" },
+  { name: "บริการทั้งหมด", href: "/services" },
+  { name: "ผลงานติดตั้งจริง", href: "/projects" },
+  { name: "คำนวณราคาหน้างาน", href: "/calculator" },
+  { name: "เกี่ยวกับเรา", href: "/about" },
 ];
 
 const serviceLinks = [
-  { name: "Smart Lighting (ระบบแสงสว่าง)", href: "/services/lighting" },
-  { name: "AI CCTV 4K (กล้องวงจรปิด)", href: "/services/cctv" },
-  { name: "Smart Security (ความปลอดภัย)", href: "/services/security" },
-  { name: "Home Automation (บ้านอัตโนมัติ)", href: "/services/automation" },
-  { name: "Multi-Room Audio (ระบบเสียง)", href: "/services/audio" },
-  { name: "Smart Appliances (เครื่องใช้ไฟฟ้า)", href: "/services/appliances" },
+  { name: "ระบบแสงสว่าง (Smart Lighting)", href: "/services/lighting" },
+  { name: "กล้องวงจรปิด AI CCTV 4K", href: "/services/cctv" },
+  { name: "ระบบความปลอดภัย (Security)", href: "/services/security" },
+  { name: "ระบบบ้านอัตโนมัติ (Automation)", href: "/services/automation" },
+  { name: "ระบบเสียง Multi-Room Audio", href: "/services/audio" },
+  { name: "ควบคุมแอร์และพลังงาน", href: "/services/appliances" },
 ];
 
 const resourceLinks = [
-  { name: "FAQ (คำถามพบบ่อย)", href: "/faq" },
-  { name: "Knowledge Base (คลังความรู้)", href: "/knowledge-base" },
-  { name: "Articles (บทความ)", href: "/blog" },
-  { name: "Privacy Policy (นโยบายความเป็นส่วนตัว)", href: "/privacy" },
-  { name: "Terms of Service (ข้อกำหนดการบริการ)", href: "/terms" },
+  { name: "คำถามพบบ่อย (FAQ)", href: "/faq" },
+  { name: "คลังความรู้ทางเทคนิค", href: "/knowledge-base" },
+  { name: "บทความและแนวทางการออกแบบ", href: "/blog" },
+  { name: "นโยบายความเป็นส่วนตัว", href: "/privacy" },
+  { name: "ข้อกำหนดและการรับประกัน", href: "/terms" },
 ];
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#3c280f]/15 bg-[#1b150f] text-[#f7efe1] mt-16">
+    <footer className="bg-[#162A2B] text-[#FDFCF7] border-t border-white/10">
       <div className="container py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          {/* Brand Column */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-white/10">
+          {/* Brand & Credentials Column */}
           <div className="lg:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-2.5 mb-5">
-              <div className="w-8 h-8 rounded-xl bg-[#c8f94a] flex items-center justify-center shrink-0">
-                <span className="font-extrabold text-xs text-[#1a2404]">NH</span>
+            <Link href="/" className="inline-flex items-center gap-3 mb-5">
+              <div className="w-9 h-9 rounded-full bg-[#E5E3BC] text-[#162A2B] flex items-center justify-center font-serif font-bold text-sm">
+                nh
               </div>
-              <span className="text-xl font-semibold tracking-tight text-white">
-                Neighbor Houses
-              </span>
+              <div>
+                <span className="font-serif text-xl tracking-tight text-[#FDFCF7] block leading-none">
+                  neighbor houses
+                </span>
+                <span className="text-[10px] tracking-[0.18em] uppercase text-[#E5E3BC]/80 mt-1 block">
+                  Architectural Smart Living
+                </span>
+              </div>
             </Link>
-            <p className="text-xs sm:text-sm text-[#cdbea6] font-normal leading-relaxed max-w-sm mb-6">
-              ผู้นำด้านการออกแบบและติดตั้งระบบบ้านอัจฉริยะ (Luxury Smart Home) มาตรฐานสถาปัตยกรรมระดับสากล เพื่อสุนทรียภาพแห่งการอยู่อาศัยที่สมบูรณ์แบบ
+
+            <p className="text-sm text-[#FDFCF7]/75 font-normal leading-relaxed max-w-sm mb-6">
+              ผู้เชี่ยวชาญด้านการออกแบบและติดตั้งระบบบ้านอัจฉริยะมาตรฐานวิศวกรรมสถาปัตยกรรม (KNX · Matter · Apple HomeKit) เน้นความเสถียรระดับ Local-First และการดูแลระยะยาว
             </p>
 
-            <div className="space-y-2 text-xs text-[#cdbea6]">
-              <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#c8f94a] shrink-0" />
-                <span>โทรศัพท์: 02-123-4567, 089-123-4567</span>
+            <div className="space-y-2.5 text-xs text-[#FDFCF7]/80">
+              <div className="flex items-center gap-2.5">
+                <Phone className="w-3.5 h-3.5 text-[#E5E3BC] shrink-0" />
+                <span>02-123-4567 · สายด่วนวิศวกร 089-123-4567</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#c8f94a] shrink-0" />
-                <span>อีเมล: contact@neighborhouses.com</span>
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-3.5 h-3.5 text-[#E5E3BC] shrink-0" />
+                <span>contact@neighborhouses.com</span>
               </div>
-              <div className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#c8f94a] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-3.5 h-3.5 text-[#E5E3BC] shrink-0 mt-0.5" />
                 <span>123 ถนนสุขุมวิท แขวงคลองตัน เขตคลองเตย กรุงเทพฯ 10110</span>
               </div>
             </div>
@@ -64,15 +70,15 @@ export function Footer() {
 
           {/* Site Navigation */}
           <div>
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#c8f94a] mb-4">
-              SITE MAP
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#E5E3BC] mb-4">
+              สำรวจเว็บไซต์
             </h4>
             <ul className="space-y-2.5">
               {companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-xs text-[#cdbea6] hover:text-white transition-colors"
+                    className="text-xs text-[#FDFCF7]/75 hover:text-[#E5E3BC] transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -83,15 +89,15 @@ export function Footer() {
 
           {/* Engineering Services */}
           <div>
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#c8f94a] mb-4">
-              SERVICES
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#E5E3BC] mb-4">
+              ระบบวิศวกรรม
             </h4>
             <ul className="space-y-2.5">
               {serviceLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-xs text-[#cdbea6] hover:text-white transition-colors"
+                    className="text-xs text-[#FDFCF7]/75 hover:text-[#E5E3BC] transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -100,53 +106,39 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Support & Warranty */}
+          {/* Resources & Legal */}
           <div>
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#c8f94a] mb-4">
-              RESOURCES
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#E5E3BC] mb-4">
+              ข้อมูลและกฎหมาย
             </h4>
             <ul className="space-y-2.5">
               {resourceLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-xs text-[#cdbea6] hover:text-white transition-colors"
+                    className="text-xs text-[#FDFCF7]/75 hover:text-[#E5E3BC] transition-colors"
                   >
                     {link.name}
                   </Link>
                 </li>
               ))}
             </ul>
-
-            <div className="mt-6 p-3.5 rounded-2xl bg-white/5 border border-white/10">
-              <div className="flex items-center gap-2 text-[#c8f94a] mb-1">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span className="text-xs font-semibold text-white">5-Year Warranty</span>
-              </div>
-              <p className="text-[11px] text-[#cdbea6] leading-tight">
-                ครอบคลุมอุปกรณ์และการบริการ On-Site ตลอดสัญญา
-              </p>
-            </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-white/10 py-5 bg-[#140f0b]">
-        <div className="container flex flex-col md:flex-row justify-between items-center text-xs text-[#9d8e78]">
-          <p>© 2025 Neighbor Houses Co., Ltd. All rights reserved.</p>
-          <div className="flex gap-5 mt-3 md:mt-0">
-            <Link href="/privacy" className="hover:text-white transition-colors">
-              นโยบายความเป็นส่วนตัว
-            </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
-              ข้อกำหนดและเงื่อนไข
-            </Link>
+        {/* Bottom Standards & Copyright Bar */}
+        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[#FDFCF7]/60">
+          <div className="flex items-center gap-2 text-[#FDFCF7]/75">
+            <ShieldCheck className="w-4 h-4 text-[#E5E3BC] shrink-0" />
+            <span>
+              KNX Partner · Matter Certified · มาตรฐานการเดินสายไฟ วสท. · รับประกันศูนย์ไทย 100%
+            </span>
           </div>
+          <p>
+            © {new Date().getFullYear()} Neighbor Houses Engineering. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
   );
 }
-
-export default Footer;

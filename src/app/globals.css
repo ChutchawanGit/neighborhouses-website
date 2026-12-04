@@ -1,5 +1,5 @@
-/* Import Urbanist (Oasel signature typography) & Prompt (Thai pairing) from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+/* Import Libre Baskerville (editorial serif), Prompt (clean Thai/Latin sans) & Noto Serif Thai */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Thai:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,120 +7,107 @@
 
 @layer base {
   :root {
-    --font-family: 'Urbanist', 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    
-    /* Oasel Warm Desert Modernism Palette */
-    --background: 38 32% 93%;        /* #f4ede2 warm sand */
-    --foreground: 30 35% 12%;        /* #2a2014 deep espresso */
-    
-    --card: 42 60% 97%;              /* #fff9ed */
-    --card-foreground: 30 35% 12%;
-    
-    --popover: 42 60% 97%;
-    --popover-foreground: 30 35% 12%;
-    
-    --primary: 30 35% 12%;           /* #2a2014 */
-    --primary-foreground: 45 60% 96%;/* #fbf5e9 */
-    
-    --secondary: 38 25% 90%;         /* soft warm linen */
-    --secondary-foreground: 30 35% 12%;
-    
-    --muted: 35 15% 88%;
-    --muted-foreground: 30 15% 38%;  /* #6e5f50 */
-    
-    --accent: 78 93% 63%;            /* #c8f94a Electric Lime */
-    --accent-foreground: 30 35% 12%;
-    
+    --font-family: 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-serif-editorial: 'Libre Baskerville', 'Noto Serif Thai', Georgia, serif;
+
+    /* Sensea-Inspired Calm Architectural Palette */
+    --background: 44 33% 94%;        /* #F4F1E9 warm linen cream */
+    --foreground: 60 6% 16%;         /* #2B2B26 warm dark charcoal-olive */
+
+    --card: 44 43% 97%;              /* #FAF8F2 warm ivory card */
+    --card-foreground: 60 6% 16%;
+
+    --popover: 44 43% 97%;
+    --popover-foreground: 60 6% 16%;
+
+    --primary: 183 32% 13%;          /* #162A2B deep forest evergreen */
+    --primary-foreground: 48 50% 98%;/* #FDFCF7 warm ivory */
+
+    --secondary: 42 20% 89%;         /* #E8E3D8 soft warm stone */
+    --secondary-foreground: 60 6% 16%;
+
+    --muted: 42 18% 88%;
+    --muted-foreground: 109 8% 39%;  /* #5E6C5B sage muted */
+
+    --accent: 57 42% 82%;            /* #E5E3BC pale botanical sage */
+    --accent-foreground: 183 32% 13%;
+
     --destructive: 8 75% 42%;
     --destructive-foreground: 0 0% 98%;
-    
-    --border: 30 20% 84%;            /* rgba(60,40,15,0.14) */
-    --input: 30 20% 84%;
-    --ring: 78 93% 63%;
-    --radius: 1.125rem;              /* 18px */
-    
-    /* Oasel Direct Tokens */
-    --oasel-bg: #f4ede2;
-    --oasel-paper: #faf5ec;
-    --oasel-card: rgba(255, 249, 237, 0.75);
-    --oasel-panel: rgba(250, 243, 230, 0.94);
-    --oasel-ink: #2a2014;
-    --oasel-ink-2: #44362a;
-    --oasel-muted: #6e5f50;
-    --oasel-line: rgba(60, 40, 15, 0.12);
-    --oasel-lime: #c8f94a;
-    --oasel-butter: #f3df86;
-    --oasel-mint: #bfe9b4;
-    --oasel-sand: #ecd2b0;
+
+    --border: 44 21% 85%;            /* #E0DCD1 warm sand border */
+    --input: 44 21% 85%;
+    --ring: 183 32% 13%;
+    --radius: 1.125rem;
   }
 }
 
 @layer base {
   * {
-    border-color: rgba(60, 40, 15, 0.12);
+    border-color: #E0DCD1;
     font-family: var(--font-family);
   }
   body {
-    background-color: #f4ede2;
-    color: #2a2014;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #F4F1E9;
+    color: #2B2B26;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-family);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     color: inherit;
   }
 }
 
-/* Oasel Tactile Frosted Glass Utilities */
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+/* Refined Surfaces (compatible with existing inner pages) */
 .oasel-glass {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 250, 242, 0.35)), rgba(255, 249, 237, 0.72);
-  backdrop-filter: blur(24px) saturate(130%);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
-  box-shadow: inset 0 0 0 1px rgba(60, 40, 15, 0.08), inset 1px 1px 0 rgba(255, 255, 255, 0.85), 0 8px 30px -8px rgba(70, 44, 14, 0.08);
+  background: #FAF8F2;
+  border: 1px solid #E0DCD1;
+  box-shadow: 0 8px 30px -12px rgba(22, 42, 43, 0.08);
 }
 
 .oasel-glass-floating {
-  background: rgba(253, 247, 236, 0.85);
-  backdrop-filter: blur(28px) saturate(135%);
-  -webkit-backdrop-filter: blur(28px) saturate(135%);
-  box-shadow: inset 0 0 0 1px rgba(60, 40, 15, 0.09), inset 1px 1px 0 rgba(255, 255, 255, 0.9), 0 18px 46px -22px rgba(70, 44, 14, 0.18);
+  background: rgba(250, 248, 242, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid #E0DCD1;
+  box-shadow: 0 14px 36px -16px rgba(22, 42, 43, 0.14);
 }
 
 .oasel-glass-card {
-  background: rgba(255, 249, 237, 0.7);
-  backdrop-filter: blur(20px) saturate(125%);
-  -webkit-backdrop-filter: blur(20px) saturate(125%);
-  box-shadow: inset 0 0 0 1px rgba(60, 40, 15, 0.08), inset 1px 1px 0 rgba(255, 255, 255, 0.8), 0 6px 24px -6px rgba(70, 44, 14, 0.06);
+  background: #FAF8F2;
+  border: 1px solid #E0DCD1;
+  box-shadow: 0 4px 20px -8px rgba(22, 42, 43, 0.06);
 }
 
-/* Oasel Electric Lime Pill & Badge */
 .oasel-lime-badge {
-  background-color: #c8f94a;
-  color: #1a2404;
-  font-weight: 700;
-  box-shadow: 0 2px 14px -2px rgba(200, 249, 74, 0.5);
+  background-color: #E5E3BC;
+  color: #162A2B;
+  font-weight: 600;
 }
 
-/* Custom Oasel scrollbar */
+/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(60, 40, 15, 0.04);
+  background: #ECE8DD;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(60, 40, 15, 0.2);
+  background: rgba(22, 42, 43, 0.25);
   border-radius: 99px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #c8f94a;
+  background: #5E6C5B;
 }

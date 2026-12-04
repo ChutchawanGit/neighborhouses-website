@@ -1,95 +1,74 @@
 "use client";
 
-import { Star, Sparkles } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
 const testimonials = [
   {
-    quote: "งานติดตั้งมีความเป็นมืออาชีพสูงมาก ทีมช่างเก็บสายไฟและอุปกรณ์ได้เรียบร้อยจนแทบมองไม่เห็น การควบคุมแสงไฟตามช่วงเวลาและ Scene ช่วยเปลี่ยนบรรยากาศในบ้านได้อย่างน่าทึ่ง",
+    quote:
+      "งานติดตั้งมีความเป็นมืออาชีพสูงมาก ทีมวิศวกรประสานงานกับอินทีเรียตั้งแต่ช่วงเดินท่อไฟ ทำให้สวิตช์และอุปกรณ์ทุกจุดกลมกลืนกับผนังบ้าน ไม่รกตาเลยครับ",
     author: "คุณสมศักดิ์ จิตรสุขใส",
-    title: "เจ้าของบ้านเดี่ยวโครงการหรู จ.นนทบุรี",
-    estate: "Private Villa Estate",
-    rating: 5,
-    tag: "VERIFIED OWNER",
+    title: "เจ้าของบ้านเดี่ยว จ.นนทบุรี",
+    scope: "The Sovereign Bespoke · KNX + Lighting",
   },
   {
-    quote: "ประทับใจระบบกล้อง AI CCTV 4K และ Smart Door Lock มาก เวลาเดินทางไปต่างประเทศสามารถตรวจเช็คความปลอดภัยของคอนโดได้อย่างมั่นใจ ไร้กังวล บริการหลังการขายรวดเร็วมากครับ",
+    quote:
+      "ประทับใจตรงที่ระบบทำงานได้เร็วและเสถียร แม้ช่วงที่เน็ตบ้านมีปัญหาก็ยังกดเปิด-ปิดไฟและเช็คกล้องในบ้านได้ตามปกติ บริการหลังการขายตอบไวมากค่ะ",
     author: "คุณพิมพ์มาดา วิริยะพันธ์",
     title: "เจ้าของเพนท์เฮาส์ สุขุมวิท กรุงเทพฯ",
-    estate: "Luxury Penthouse",
-    rating: 5,
-    tag: "VERIFIED OWNER",
+    scope: "The Manor Signature · Security + CCTV 4K",
   },
   {
-    quote: "ระบบ Multi-Room Audio และ Automation ใช้งานง่ายอย่างไม่น่าเชื่อ แขกที่มาพักที่รีสอร์ทต่างชมว่าเทคโนโลยีทันสมัยและช่วยสร้างบรรยากาศผ่อนคลายได้อย่างลงตัว",
+    quote:
+      "ทางรีสอร์ทต้องการระบบเสียงและแสงที่ควบคุมง่ายสำหรับพนักงาน Neighbor Houses ออกแบบหน้าจอควบคุมให้กดปุ่มเดียวจบ แขกที่มาพักชื่นชมมากครับ",
     author: "คุณนพรัตน์ สุขสวัสดิ์",
     title: "เจ้าของธุรกิจบูทีครีสอร์ท จ.เชียงใหม่",
-    estate: "Boutique Resort",
-    rating: 5,
-    tag: "COMMERCIAL CLIENT",
+    scope: "Commercial Integration · Audio + Automation",
   },
   {
-    quote: "การได้ควบคุมเครื่องปรับอากาศและไฟส่องสว่างทั้งบ้านผ่านคำสั่งเสียงและแอปเดียว ช่วยลดค่าไฟได้จริง และที่สำคัญคือคุณพ่อคุณแม่ใช้งานได้ง่าย ไม่ซับซ้อนเลย",
+    quote:
+      "ชอบที่สุดคือไม่มีค่าบริการรายเดือนแอบแฝง และคุณพ่อคุณแม่ใช้งานง่ายมาก ไม่ต้องคอยเปิดหลายแอปเหมือนเมื่อก่อน ช่วยประหยัดค่าไฟได้ชัดเจนด้วยครับ",
     author: "คุณวิชัย เจริญทรัพย์",
-    title: "เจ้าของคฤหาสน์ จ.ปทุมธานี",
-    estate: "Architectural Manor",
-    rating: 5,
-    tag: "VERIFIED OWNER",
+    title: "เจ้าของบ้านพักอาศัย จ.ปทุมธานี",
+    scope: "The Manor Signature · Climate + Lighting",
   },
 ];
 
 export function TestimonialsSection() {
   return (
-    <section className="py-16 md:py-24">
+    <section className="bg-[#F4F1E9] text-[#2B2B26] py-16 md:py-24 border-b border-[#E0DCD1]">
       <div className="container">
-        {/* Section Header Card */}
-        <div className="oasel-glass rounded-3xl p-6 sm:p-10 mb-8 border border-[#3c280f]/10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e8dcce] text-[#44362a] text-[10px] font-bold tracking-widest uppercase mb-3">
-                <Sparkles className="w-3 h-3 text-[#c8f94a]" />
-                <span>DOSSIER 04 // CLIENT APPRAISAL</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#2a2014] leading-tight">
-                เสียงสะท้อนจาก <span className="font-normal text-[#6e5f50]">เจ้าของบ้านชั้นนำ</span>
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-[#6e5f50] font-normal max-w-md leading-relaxed">
-              ความประทับใจจริงจากลูกค้าระดับพรีเมียมที่ได้สัมผัสมาตรฐานงานติดตั้งและบริการ On-Site ของเรา
-            </p>
-          </div>
+        <div className="max-w-2xl mb-12">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5E6C5B] mb-3">
+            FROM HOMEOWNERS
+          </p>
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#2B2B26] leading-[1.18]">
+            ความไว้วางใจจากเจ้าของบ้าน
+            <span className="block mt-1 font-serif italic font-normal text-[#5E6C5B]">
+              ที่ใช้งานจริงในชีวิตประจำวัน
+            </span>
+          </h2>
         </div>
 
-        {/* Testimonials 4-Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {testimonials.map((t, idx) => (
             <div
               key={idx}
-              className="oasel-glass-card rounded-3xl p-8 border border-[#3c280f]/10 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between"
+              className="rounded-3xl bg-[#FAF8F2] p-8 border border-[#E0DCD1] flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="flex gap-1">
-                    {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-[#c8f94a] text-[#a4da1b]" />
-                    ))}
-                  </div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#2a2014]/5 text-[#6e5f50]">
-                    {t.estate}
-                  </span>
-                </div>
-
-                <p className="text-[#3a2f24] font-normal text-sm sm:text-base leading-relaxed mb-6 italic">
-                  "{t.quote}"
+                <p className="font-serif italic text-[#2B2B26] text-base sm:text-lg leading-relaxed mb-6">
+                  “{t.quote}”
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[#3c280f]/10 flex items-center justify-between">
+              <div className="pt-5 border-t border-[#E0DCD1] flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h4 className="font-semibold text-sm text-[#2a2014]">{t.author}</h4>
-                  <p className="text-xs text-[#6e5f50] font-normal mt-0.5">{t.title}</p>
+                  <h4 className="font-semibold text-sm text-[#2B2B26]">{t.author}</h4>
+                  <p className="text-xs text-[#5A5A52] mt-0.5">{t.title}</p>
                 </div>
-                <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100/80 text-emerald-800">
-                  {t.tag}
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-[#F4F1E9] text-[#5E6C5B] border border-[#E0DCD1]">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>{t.scope}</span>
                 </span>
               </div>
             </div>

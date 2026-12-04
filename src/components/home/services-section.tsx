@@ -2,154 +2,142 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Lightbulb, Shield, Video, Music, Sliders, Cpu, Sparkles } from "lucide-react";
+import { ArrowRight, Lightbulb, Shield, Video, Music, Sliders, Cpu } from "lucide-react";
 
 const services = [
   {
     num: "01",
-    code: "LIGHT-CIR",
+    code: "LIGHTING",
     icon: Lightbulb,
     title: "ระบบควบคุมแสงสว่าง (Smart Lighting)",
-    description: "ปรับระดับแสง สี และบรรยากาศ (Circadian Rhythm) อัตโนมัติตามช่วงเวลาของวัน สั่งงานได้ผ่านสวิตช์สัมผัส แอพ หรือเสียง",
+    description:
+      "ปรับระดับแสง สี และจังหวะแสงตามเวลา (Circadian Rhythm) อัตโนมัติ สั่งงานผ่านสวิตช์ผนังดีไซน์เรียบ แอป หรือเสียง",
     href: "/services/lighting",
-    tag: "Circadian Lighting",
-    tileBg: "hover:bg-[#f3df86]/15",
+    tag: "Circadian & Dimming",
   },
   {
     num: "02",
-    code: "CCTV-AI",
+    code: "CCTV 4K",
     icon: Video,
     title: "ระบบกล้องวงจรปิด AI CCTV 4K",
-    description: "ความคมชัดระดับ 4K HDR พร้อมระบบ AI ตรวจจับบุคคลและยานพาหนะ บันทึกภาพย้อนหลังความจุสูงและดูภาพสดได้ 24 ชม.",
+    description:
+      "คมชัด 4K HDR พร้อมระบบ AI แยกแยะบุคคลและยานพาหนะ บันทึกข้อมูลลงเครื่อง NVR ภายในบ้านเพื่อความเป็นส่วนตัวสูงสุด",
     href: "/services/cctv",
-    tag: "AI Recognition",
-    tileBg: "hover:bg-[#bfe9b4]/15",
+    tag: "Local NVR Storage",
   },
   {
     num: "03",
-    code: "SEC-BIOM",
+    code: "SECURITY",
     icon: Shield,
     title: "ระบบรักษาความปลอดภัย (Smart Security)",
-    description: "Digital Door Lock สแกนใบหน้า 3D ลายนิ้วมือ เซ็นเซอร์ประตูหน้าต่าง และระบบส่งสัญญาณไซเรนแจ้งเตือนอัตโนมัติ",
+    description:
+      "Digital Door Lock สแกนใบหน้า 3D ลายนิ้วมือ เซ็นเซอร์ประตูหน้าต่าง และแจ้งเตือนฉุกเฉินเข้าสู่มือถือทันที",
     href: "/services/security",
-    tag: "Biometric Access",
-    tileBg: "hover:bg-[#ecd2b0]/15",
+    tag: "Biometric & Sensors",
   },
   {
     num: "04",
-    code: "AUTO-SCN",
+    code: "AUTOMATION",
     icon: Cpu,
     title: "ระบบบ้านอัตโนมัติ (Home Automation)",
-    description: "ตั้งค่า Scene เช่น 'Good Morning' หรือ 'Cinema Mode' เพื่อเปิดม่าน ปรับอุณหภูมิ และหรี่ไฟพร้อมกันในสัมผัสเดียว",
+    description:
+      "ตั้งค่า Scene เช่น 'Good Morning' หรือ 'Leave Home' เพื่อเปิด-ปิดม่าน แอร์ และไฟทั้งหลังพร้อมกันในสัมผัสเดียว",
     href: "/services/automation",
     tag: "One-Touch Scenes",
-    tileBg: "hover:bg-[#f3df86]/15",
   },
   {
     num: "05",
-    code: "AUD-MULTI",
+    code: "ACOUSTICS",
     icon: Music,
     title: "ระบบเสียง Multi-Room Audio",
-    description: "สตรีมเพลงระดับ Hi-Res Audio กระจายทั่วทุกห้องในบ้านอย่างกลมกลืน ซ่อนลำโพงในฝ้าเพดานอย่างประณีต ไร้สายรกตา",
+    description:
+      "สตรีมเพลง Hi-Res แยกโซนหรือพร้อมกันทั้งบ้าน ซ่อนลำโพงในฝ้าเพดานอย่างกลมกลืน ไร้สายรกตา",
     href: "/services/audio",
-    tag: "Hi-Res Acoustics",
-    tileBg: "hover:bg-[#bfe9b4]/15",
+    tag: "In-Ceiling Audio",
   },
   {
     num: "06",
-    code: "CLIM-ENG",
+    code: "CLIMATE",
     icon: Sliders,
-    title: "ระบบเครื่องใช้ไฟฟ้าและพลังงาน",
-    description: "บริหารจัดการเครื่องปรับอากาศ ระบบระบายอากาศ ERV และตรวจวัดการใช้พลังงานไฟฟ้าแบบเรียลไทม์เพื่อประหยัดไฟ",
+    title: "ระบบแอร์และจัดการพลังงาน",
+    description:
+      "ควบคุมเครื่องปรับอากาศ ระบบเติมอากาศ ERV และตรวจวัดการใช้ไฟฟ้าแบบเรียลไทม์ ช่วยลดภาระค่าไฟระยะยาว",
     href: "/services/appliances",
-    tag: "Energy Optimization",
-    tileBg: "hover:bg-[#ecd2b0]/15",
+    tag: "Energy Management",
   },
 ];
 
 export function ServicesSection() {
   return (
-    <section className="py-16 md:py-24">
+    <section className="bg-[#F4F1E9] text-[#2B2B26] py-16 md:py-24 border-b border-[#E0DCD1]">
       <div className="container">
-        {/* Section Header Card */}
-        <div className="oasel-glass rounded-3xl p-6 sm:p-10 mb-8 border border-[#3c280f]/10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e8dcce] text-[#44362a] text-[10px] font-bold tracking-widest uppercase mb-3">
-                <Sparkles className="w-3 h-3 text-[#c8f94a]" />
-                <span>SPECIFICATION CATALOG // SERVICES</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#2a2014] leading-tight">
-                บริการออกแบบและติดตั้ง <span className="font-normal text-[#6e5f50]">6 ระบบหลัก</span>
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-[#6e5f50] font-normal max-w-md leading-relaxed">
-              ครอบคลุมทุกมิติของการใช้ชีวิตในบ้านยุคใหม่ ด้วยวิศวกรรมการติดตั้งที่เรียบร้อย กลมกลืนกับสถาปัตยกรรมภายใน
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5E6C5B] mb-3">
+              ENGINEERING SYSTEMS
             </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#2B2B26] leading-[1.18]">
+              6 ระบบหลักที่ออกแบบให้ทำงานร่วมกัน
+              <span className="block mt-1 font-serif italic font-normal text-[#5E6C5B]">
+                อย่างกลมกลืนในทุกห้องของบ้าน
+              </span>
+            </h2>
           </div>
+          <p className="text-sm sm:text-base text-[#5A5A52] max-w-md leading-relaxed">
+            เลือกติดตั้งเฉพาะระบบที่จำเป็น หรือออกแบบครบทั้ง 6 ระบบให้เชื่อมโยงกันภายใต้โครงข่ายมาตรฐานเดียว
+          </p>
         </div>
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((service, index) => {
+          {services.map((service) => {
             const Icon = service.icon;
             return (
-              <div
-                key={index}
-                className={`oasel-glass-card rounded-3xl p-7 border border-[#3c280f]/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between group ${service.tileBg}`}
+              <Link
+                key={service.code}
+                href={service.href}
+                className="group rounded-3xl bg-[#FAF8F2] p-7 border border-[#E0DCD1] hover:border-[#162A2B]/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-[#2a2014] text-[#c8f94a] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                      <Icon className="w-6 h-6" />
+                    <div className="w-11 h-11 rounded-2xl bg-[#162A2B] text-[#E5E3BC] flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] uppercase font-bold text-[#6e5f50] tracking-wider px-2 py-0.5 rounded-md bg-[#2a2014]/5">
-                        {service.code}
-                      </span>
-                      <span className="text-xs font-bold text-[#6e5f50] font-mono">
-                        {service.num}
-                      </span>
-                    </div>
+                    <span className="text-[11px] font-mono font-semibold tracking-wider text-[#5E6C5B]">
+                      {service.num} · {service.code}
+                    </span>
                   </div>
 
-                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#f4ede2] text-[#44362a] border border-[#3c280f]/10 mb-3">
+                  <span className="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#F4F1E9] text-[#5A5A52] border border-[#E0DCD1] mb-3">
                     {service.tag}
                   </span>
 
-                  <h3 className="text-xl font-semibold text-[#2a2014] mb-3 group-hover:text-emerald-950 transition-colors">
+                  <h3 className="text-lg font-semibold text-[#2B2B26] mb-2.5 group-hover:text-[#162A2B]">
                     {service.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#554636] font-normal leading-relaxed mb-6">
+
+                  <p className="text-sm text-[#5A5A52] leading-relaxed mb-6">
                     {service.description}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#3c280f]/10 flex items-center justify-between">
-                  <Link
-                    href={service.href}
-                    className="inline-flex items-center text-xs font-semibold text-[#2a2014] group-hover:text-emerald-900 transition-colors"
-                  >
-                    <span>ดูรายละเอียดทางเทคนิค</span>
-                    <ArrowRight className="ml-1.5 w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1 text-[#2a2014]" />
-                  </Link>
-                  <span className="text-[10px] font-bold text-[#6e5f50] uppercase tracking-wider">
-                    EXPAND
-                  </span>
+                <div className="pt-4 border-t border-[#E0DCD1] flex items-center justify-between text-xs font-semibold text-[#162A2B]">
+                  <span>ดูรายละเอียดทางเทคนิค</span>
+                  <ArrowRight className="w-4 h-4 text-[#5E6C5B] group-hover:translate-x-1 transition-transform" />
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
 
-        {/* Bottom Bar Action */}
-        <div className="mt-8 text-center">
+        <div className="text-center mt-10">
           <Button
             asChild
-            size="lg"
-            className="rounded-full bg-[#2a2014] text-[#fbf5e9] hover:bg-[#44362a] px-8 py-6 text-sm font-semibold tracking-wide shadow-md"
+            variant="outline"
+            className="rounded-full bg-transparent border-[#162A2B]/25 text-[#162A2B] hover:bg-[#FAF8F2] px-7 py-5 h-auto text-xs font-semibold"
           >
-            <Link href="/services">สำรวจรายละเอียดบริการทั้งหมด 6 หมวดหมู่</Link>
+            <Link href="/services">สำรวจบริการและอุปกรณ์ทั้งหมด</Link>
           </Button>
         </div>
       </div>
