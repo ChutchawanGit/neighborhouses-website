@@ -3,6 +3,7 @@ import "./globals.css";
 import ClientBody from "./ClientBody";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { PageEffects } from "@/components/layout/page-effects";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/neighborhouses-website';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://chutchawangit.github.io/neighborhouses-website/';
@@ -55,7 +56,9 @@ export default function RootLayout({
       <ClientBody>
         <div className="relative min-h-screen bg-[#F4F1E9] text-[#2B2B26] selection:bg-[#E5E3BC] selection:text-[#162A2B] flex flex-col">
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 flex flex-col">
+            <PageEffects>{children}</PageEffects>
+          </main>
           <Footer />
         </div>
       </ClientBody>

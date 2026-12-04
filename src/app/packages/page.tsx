@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { BorderBeam } from "@/components/magicui/border-beam";
+import { BlurFade } from "@/components/magicui/blur-fade";
 
 export const metadata = {
   title: "แพ็คเกจ Smart Home - ติดตั้ง Smart Home",
@@ -122,37 +124,40 @@ export default function PackagesPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-        {packages.map((pkg) => (
-          <div 
-            key={pkg.name} 
-            className={`relative flex flex-col h-full oasel-glass rounded-3xl border transition-all duration-300 group p-6 sm:p-8 ${
-              pkg.popular ? 'border-[#2a2014] shadow-xl' : 'border-[#3c280f]/10 hover:shadow-lg'
-            }`}
-          >
-            {pkg.popular && (
-              <div className="absolute -top-3.5 left-0 right-0 flex justify-center">
-                <span className="bg-[#c8f94a] text-[#1a2404] text-xs font-bold px-3.5 py-1 rounded-full shadow-sm tracking-wide">
-                  แนะนำ / POPULAR
-                </span>
+        {packages.map((pkg, idx) => (
+          <BlurFade key={pkg.name} delay={0.08 * (idx + 1)}>
+            <div
+              className={`relative flex flex-col h-full oasel-glass rounded-3xl border transition-all duration-300 group p-6 sm:p-8 ${
+                pkg.popular ? 'border-[#162A2B] shadow-xl' : 'border-[#E0DCD1] hover:shadow-lg'
+              }`}
+            >
+              {pkg.popular && (
+                <>
+                  <BorderBeam size={200} duration={12} colorFrom="#5E6C5B" colorTo="#E5E3BC" />
+                  <div className="absolute -top-3.5 left-0 right-0 flex justify-center">
+                    <span className="bg-[#162A2B] text-[#E5E3BC] text-xs font-semibold px-4 py-1 rounded-full shadow-sm tracking-wide">
+                      แนะนำ / POPULAR
+                    </span>
+                  </div>
+                </>
+              )}
+              <div className="mb-4">
+                <h2 className="text-2xl font-bold text-[#2B2B26] mb-2">{pkg.name}</h2>
+                <p className="text-sm text-[#5A5A52] leading-relaxed">{pkg.description}</p>
               </div>
-            )}
-            <div className="mb-4">
-              <h2 className="text-2xl font-bold text-[#2a2014] mb-2">{pkg.name}</h2>
-              <p className="text-sm text-[#6e5f50] leading-relaxed">{pkg.description}</p>
-            </div>
-            <div className="flex-1 flex flex-col justify-between">
-              <div className="mb-6">
-                <span className="text-3xl sm:text-4xl font-extrabold text-[#2a2014] tracking-tight">{pkg.price}</span>
-                {!pkg.custom && <span className="text-sm text-[#6e5f50] ml-1.5 font-medium">บาท</span>}
-              </div>
-              <ul className="space-y-3 mb-8">
-                {pkg.features.map((feature) => (
-                  <li key={feature} className="flex items-start text-sm text-[#44362a]">
-                    <Check className="mr-2.5 h-4 w-4 text-[#1a2404] bg-[#c8f94a] rounded-full p-0.5 shrink-0 mt-0.5" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="flex-1 flex flex-col justify-between">
+                <div className="mb-6">
+                  <span className="text-3xl sm:text-4xl font-bold text-[#162A2B] tracking-tight tabular-nums">{pkg.price}</span>
+                  {!pkg.custom && <span className="text-sm text-[#5A5A52] ml-1.5 font-medium">บาท</span>}
+                </div>
+                <ul className="space-y-3 mb-8">
+                  {pkg.features.map((feature) => (
+                    <li key={feature} className="flex items-start text-sm text-[#2B2B26]">
+                      <Check className="mr-2.5 h-4 w-4 text-[#162A2B] bg-[#E5E3BC] rounded-full p-0.5 shrink-0 mt-0.5" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
               <div>
                 <Button 
                   asChild 
@@ -169,7 +174,8 @@ export default function PackagesPage() {
                 </Button>
               </div>
             </div>
-          </div>
+            </div>
+          </BlurFade>
         ))}
       </div>
 
