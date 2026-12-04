@@ -37,7 +37,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./out/
-          server-dir: /httpdocs/
+          server-dir: /
           exclude: |
             **/.git*
             **/.git*/**
