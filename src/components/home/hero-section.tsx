@@ -9,6 +9,7 @@ import { ShimmerButton } from "@/components/magicui/shimmer-button";
 import { NumberTicker } from "@/components/magicui/number-ticker";
 import { Marquee } from "@/components/magicui/marquee";
 import { BorderBeam } from "@/components/magicui/border-beam";
+import { WordRotate } from "@/components/magicui/word-rotate";
 
 const partners = [
   "KNX Association",
@@ -46,7 +47,13 @@ export function HeroSection() {
               <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#2B2B26] leading-[1.3] mb-5">
                 บ้านอัจฉริยะมาตรฐานสถาปัตยกรรม
                 <span className="block mt-2 font-medium text-[#5E6C5B]">
-                  เสถียร ไร้รอยต่อ และไม่ต้องพึ่งคลาวด์
+                  <WordRotate
+                    words={[
+                      "เสถียร ไร้รอยต่อ และไม่ต้องพึ่งคลาวด์",
+                      "กลมกลืนกับทุกงานออกแบบภายใน",
+                      "ควบคุมทั้งบ้านในแอปเดียว ไร้ค่ารายเดือน",
+                    ]}
+                  />
                 </span>
               </h1>
             </BlurFade>

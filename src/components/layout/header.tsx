@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Phone } from "lucide-react";
+import { ScrollProgress } from "@/components/magicui/scroll-progress";
 
 const navLinks = [
   { name: "บริการ", href: "/services" },
@@ -26,6 +27,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#162A2B]/95 backdrop-blur-md text-[#FDFCF7] border-b border-white/10">
+      <ScrollProgress />
       <div className="container h-16 md:h-[72px] flex items-center justify-between gap-6">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
