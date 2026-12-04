@@ -52,7 +52,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th" className="scroll-smooth">
+    <html lang="th" className="scroll-smooth" style={{ colorScheme: "light" }}>
+      <head>
+        <meta name="color-scheme" content="light only" />
+      </head>
       <ClientBody>
         <div className="relative min-h-screen bg-[#F4F1E9] text-[#2B2B26] selection:bg-[#E5E3BC] selection:text-[#162A2B] flex flex-col">
           <Header />

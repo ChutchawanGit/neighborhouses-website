@@ -329,7 +329,7 @@ export default function CustomDesignPage() {
             ปรึกษาผู้เชี่ยวชาญของเราเพื่อเริ่มต้นออกแบบระบบสมาร์ทโฮมที่ตรงกับความต้องการของคุณโดยเฉพาะ
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild className="bg-[#E5E3BC] text-[#162A2B] hover:bg-[#b2e23b] font-bold rounded-2xl shadow-sm transition-all">
+            <Button asChild className="bg-[#E5E3BC] text-[#162A2B] hover:bg-[#d8d6a8] font-bold rounded-2xl shadow-sm transition-all">
               <Link href="/contact">ติดต่อเรา</Link>
             </Button>
             <Button asChild variant="outline" className="bg-transparent border-white text-white hover:bg-white/10">

@@ -401,10 +401,10 @@ export default function AboutPage() {
             เริ่มต้นวางแผนระบบบ้านอัจฉริยะร่วมกับทีมวิศวกรและสถาปนิกของเราวันนี้ เพื่อมาตรฐานการอยู่อาศัยที่สมบูรณ์แบบ
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild className="bg-[#E5E3BC] text-[#162A2B] hover:bg-[#b2e23b] font-bold rounded-2xl h-12 px-8 shadow-md transition-all">
+            <Button asChild className="bg-[#E5E3BC] text-[#162A2B] hover:bg-[#d8d6a8] font-bold rounded-2xl h-12 px-8 shadow-md transition-all">
               <Link href="/contact">ติดต่อทีมนัดหมาย</Link>
             </Button>
-            <Button asChild variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-2xl h-12 px-8 font-semibold transition-all">
+            <Button asChild variant="outline" className="bg-transparent border-white/25 text-[#FDFCF7] hover:bg-white/10 hover:text-[#FDFCF7] rounded-2xl h-12 px-8 font-semibold transition-all">
               <Link href="/packages">ดูแพ็คเกจทั้งหมด</Link>
             </Button>
           </div>

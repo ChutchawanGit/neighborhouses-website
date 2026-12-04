@@ -9,7 +9,7 @@ import { AnimatedList } from "@/components/magicui/animated-list";
 
 const securityFeed = [
   { title: "ประตูหน้าบ้านปลดล็อก", detail: "Face ID — คุณสมศักดิ์", time: "เมื่อสักครู่" },
-  { title: "AI CCTV · โรงจอดรถ", detail: "ตรวจพบรถยนต์เข้าพื้นที่", time: "2 นาทีที่แล้ว" },
+  { title: "AI CCTV · โรงจอดรถ", detail: "ตรวจพบรถยนต์เข้าพื้นที่", time: "2 นาที" },
   { title: "โหมด Evening Scene", detail: "หรี่ไฟห้องนั่งเล่น 40% · ปิดม่าน", time: "18:30 น." },
   { title: "ERV Air Quality", detail: "PM2.5 ภายในบ้าน 6 µg/m³", time: "ปกติ" },
 ];
@@ -22,18 +22,18 @@ const services = [
     description:
       "ปรับแสงและอุณหภูมิสีอัตโนมัติตามช่วงเวลาของวัน สั่งงานผ่านสวิตช์ผนังดีไซน์เรียบ แอป หรือเสียง",
     href: "/services/lighting",
-    className: "lg:col-span-2 min-h-[260px]",
-    background: (
-      <div className="absolute right-6 top-6 hidden sm:flex h-44 w-44 items-center justify-center">
-        <div className="w-12 h-12 rounded-full bg-[#162A2B] text-[#E5E3BC] flex items-center justify-center text-xs font-bold shadow-md">
+    className: "lg:col-span-2",
+    aside: (
+      <div className="relative flex h-40 w-44 items-center justify-center">
+        <div className="w-11 h-11 rounded-full bg-[#162A2B] text-[#E5E3BC] flex items-center justify-center text-xs font-bold shadow-md z-10">
           NH
         </div>
-        <OrbitingCircles duration={18} radius={52}>
+        <OrbitingCircles duration={18} radius={46}>
           <span className="px-2 py-0.5 rounded-full bg-[#FAF8F2] border border-[#E0DCD1] text-[10px] font-semibold text-[#162A2B] shadow-xs">
             KNX
           </span>
         </OrbitingCircles>
-        <OrbitingCircles duration={26} radius={78} reverse>
+        <OrbitingCircles duration={26} radius={70} reverse>
           <span className="px-2 py-0.5 rounded-full bg-[#E5E3BC] text-[10px] font-semibold text-[#162A2B] shadow-xs">
             Matter
           </span>
@@ -65,8 +65,8 @@ const services = [
       "ตั้งค่า Scene เพื่อควบคุมม่าน แอร์ และความปลอดภัยทั้งหลังให้ทำงานประสานกันแบบเรียลไทม์",
     href: "/services/automation",
     className: "lg:col-span-2",
-    background: (
-      <div className="absolute right-5 top-1/2 -translate-y-1/2 hidden md:block w-[270px] opacity-90">
+    aside: (
+      <div className="w-[270px]">
         <AnimatedList items={securityFeed} delay={2500} />
       </div>
     ),
