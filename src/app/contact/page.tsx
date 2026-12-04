@@ -77,8 +77,8 @@ const SimpleTabs: React.FC<SimpleTabsProps> = ({ tabs, activeTab, onTabChange, c
             key={tab.value}
             className={`py-2.5 px-4 font-semibold text-sm rounded-2xl transition-all ${
               activeTab === tab.value
-                ? "bg-[#2a2014] text-[#fbf5e9] shadow-sm"
-                : "bg-white/70 text-[#6e5f50] hover:bg-white border border-[#3c280f]/10"
+                ? "bg-[#162A2B] text-[#FDFCF7] shadow-sm"
+                : "bg-white/70 text-[#5A5A52] hover:bg-white border border-[#3c280f]/10"
             }`}
             onClick={() => onTabChange(tab.value)}
           >
@@ -252,13 +252,13 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
         {contactInfo.map((info, index) => (
           <Card key={index}>
             <CardContent className="p-6 flex items-center">
-              <div className="w-12 h-12 bg-[#2a2014] rounded-2xl flex items-center justify-center text-[#c8f94a] mr-4 shadow-xs shrink-0">
+              <div className="w-12 h-12 bg-[#162A2B] rounded-2xl flex items-center justify-center text-[#E5E3BC] mr-4 shadow-xs shrink-0">
                 {info.icon}
               </div>
               <div>
-                <h3 className="font-bold text-[#2a2014] mb-1">{info.title}</h3>
-                <p className="text-sm text-[#6e5f50] mb-2">{info.contact}</p>
-                <Button variant="link" asChild className="p-0 font-semibold text-[#2a2014] hover:text-[#6e5f50]">
+                <h3 className="font-bold text-[#162A2B] mb-1">{info.title}</h3>
+                <p className="text-sm text-[#5A5A52] mb-2">{info.contact}</p>
+                <Button variant="link" asChild className="p-0 font-semibold text-[#162A2B] hover:text-[#5A5A52]">
                   <a href={info.link} target={info.title === "ที่อยู่" ? "_blank" : undefined} rel="noreferrer">
                     {info.action}
                   </a>
@@ -279,7 +279,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
             <p className="text-muted-foreground mb-6">
               เราได้รับข้อมูลของคุณเรียบร้อยแล้ว ทีมงานของเราจะติดต่อกลับหาคุณภายใน 24 ชั่วโมง
             </p>
-            <Button onClick={() => setFormSubmitted(false)} className="bg-[#2a2014] text-[#fbf5e9] hover:bg-[#3d2f20] hover:text-[#c8f94a] rounded-2xl h-11 px-6 font-semibold shadow-sm transition-all">
+            <Button onClick={() => setFormSubmitted(false)} className="bg-[#162A2B] text-[#FDFCF7] hover:bg-[#3d2f20] hover:text-[#E5E3BC] rounded-2xl h-11 px-6 font-semibold shadow-sm transition-all">
               ส่งข้อความเพิ่มเติม
             </Button>
           </CardContent>
@@ -414,7 +414,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
 
                   <Button 
                     type="submit" 
-                    className="w-full bg-[#2a2014] text-[#fbf5e9] hover:bg-[#3d2f20] hover:text-[#c8f94a] rounded-2xl h-12 font-semibold shadow-md transition-all"
+                    className="w-full bg-[#162A2B] text-[#FDFCF7] hover:bg-[#3d2f20] hover:text-[#E5E3BC] rounded-2xl h-12 font-semibold shadow-md transition-all"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? 'กำลังส่งข้อมูล...' : 'ส่งคำขอนัดหมาย'}
@@ -484,7 +484,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
 
                   <Button 
                     type="submit" 
-                    className="w-full bg-[#2a2014] text-[#fbf5e9] hover:bg-[#3d2f20] hover:text-[#c8f94a] rounded-2xl h-12 font-semibold shadow-md transition-all"
+                    className="w-full bg-[#162A2B] text-[#FDFCF7] hover:bg-[#3d2f20] hover:text-[#E5E3BC] rounded-2xl h-12 font-semibold shadow-md transition-all"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? 'กำลังส่งข้อมูล...' : 'ส่งข้อความ'}
@@ -523,7 +523,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
             ทีมงานของเรามีความเชี่ยวชาญและพร้อมให้คำแนะนำเพื่อให้คุณได้ระบบ Smart Home ที่เหมาะกับความต้องการมากที่สุด
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild className="bg-[#2a2014] text-[#fbf5e9] hover:bg-[#3d2f20] hover:text-[#c8f94a] rounded-2xl h-11 px-6 font-semibold shadow-sm transition-all">
+            <Button asChild className="bg-[#162A2B] text-[#FDFCF7] hover:bg-[#3d2f20] hover:text-[#E5E3BC] rounded-2xl h-11 px-6 font-semibold shadow-sm transition-all">
               <a href="tel:021234567">โทรหาเราเลย</a>
             </Button>
             <Button asChild variant="outline">

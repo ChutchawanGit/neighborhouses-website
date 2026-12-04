@@ -30,13 +30,13 @@ export function WordRotate({
   }, [words.length, duration]);
 
   return (
-    <span className="inline-block overflow-hidden align-bottom">
+    <span className="inline-block py-0.5 align-bottom">
       <span
         className={cn(
-          "inline-block transition-all duration-300 ease-out",
+          "inline-block leading-[1.35] transition-all duration-300 ease-out",
           phase === "in"
             ? "translate-y-0 opacity-100 blur-0"
-            : "-translate-y-3 opacity-0 blur-[3px]",
+            : "-translate-y-2 opacity-0 blur-[3px]",
           className
         )}
       >

@@ -99,12 +99,12 @@ export default function ProjectsPage() {
   const regularProjects = projects.filter(project => !project.featured);
 
   return (
-    <div className="container py-20">
-      <div className="max-w-3xl mx-auto text-center mb-16">
-        <h1 className="scroll-m-20 text-4xl font-bold tracking-tight lg:text-5xl mb-4">
+    <div className="container py-12 md:py-20">
+      <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#2B2B26] leading-[1.28] mb-4">
           ผลงานการติดตั้ง Smart Home
         </h1>
-        <p className="text-xl text-muted-foreground">
+        <p className="text-base sm:text-lg text-[#5A5A52]">
           ดูตัวอย่างผลงานการติดตั้งระบบ Smart Home ที่เราภูมิใจนำเสนอ
         </p>
       </div>
@@ -113,59 +113,59 @@ export default function ProjectsPage() {
       {featuredProjects.length > 0 && (
         <>
           <div className="flex items-center gap-3 mb-6">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#c8f94a]" />
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#2a2014]">โปรเจกต์แนะนำ</h2>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#5E6C5B]" />
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#162A2B]">โปรเจกต์แนะนำ</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-16">
             {featuredProjects.map((project) => (
-              <div key={project.id} className="group relative overflow-hidden rounded-3xl border border-[#3c280f]/15 bg-[#140f0b] shadow-lg hover:shadow-2xl transition-all duration-300">
-                <div className="aspect-[16/10] sm:aspect-[16/9] overflow-hidden">
-                  <Image
-                    src={project.images[0]}
-                    alt={project.title}
-                    width={2670}
-                    height={2000}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    unoptimized
-                  />
-                  {/* High-Contrast Gradient Scrim for 100% Readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/15" />
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white z-10">
-                  <div className="mb-3 flex flex-wrap gap-2">
-                    <span className="inline-block bg-[#c8f94a] text-[#1a2404] font-bold text-xs px-3 py-1 rounded-full shadow-sm">
-                      {project.type}
-                    </span>
-                    <span className="inline-block bg-white/20 backdrop-blur-md text-white text-xs font-medium px-3 py-1 rounded-full border border-white/20">
-                      {project.location}
-                    </span>
+              <div key={project.id} className="oasel-glass rounded-3xl overflow-hidden flex flex-col justify-between group">
+                <div>
+                  <div className="aspect-[16/10] overflow-hidden relative">
+                    <Image
+                      src={project.images[0]}
+                      alt={project.title}
+                      width={2670}
+                      height={2000}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      unoptimized
+                    />
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-bold mb-2 text-white drop-shadow-md leading-tight group-hover:text-[#c8f94a] transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-[#e5dbcc] text-sm sm:text-base mb-4 line-clamp-2 leading-relaxed drop-shadow-sm font-normal">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.features.slice(0, 3).map((feature, idx) => (
-                      <span key={idx} className="inline-block bg-black/40 backdrop-blur-md text-[#f5ede2] text-xs px-2.5 py-1 rounded-full border border-white/10">
-                        {feature}
+                  <div className="p-6 sm:p-8">
+                    <div className="mb-3 flex flex-wrap gap-2">
+                      <span className="inline-block bg-[#162A2B] text-[#E5E3BC] font-semibold text-xs px-3 py-1 rounded-full">
+                        {project.type}
                       </span>
-                    ))}
-                    {project.features.length > 3 && (
-                      <span className="inline-block bg-black/40 backdrop-blur-md text-[#cdbea6] text-xs px-2.5 py-1 rounded-full border border-white/10">
-                        +{project.features.length - 3} อื่นๆ
+                      <span className="inline-block bg-[#F4F1E9] text-[#5A5A52] text-xs font-medium px-3 py-1 rounded-full border border-[#E0DCD1]">
+                        {project.location}
                       </span>
-                    )}
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold mb-2 text-[#2B2B26] leading-snug">
+                      {project.title}
+                    </h3>
+                    <p className="text-[#5A5A52] text-sm mb-4 line-clamp-2 leading-relaxed">
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 mb-6">
+                      {project.features.slice(0, 3).map((feature, idx) => (
+                        <span key={idx} className="inline-block bg-[#F4F1E9] text-[#2B2B26] text-xs px-2.5 py-1 rounded-full border border-[#E0DCD1]">
+                          {feature}
+                        </span>
+                      ))}
+                      {project.features.length > 3 && (
+                        <span className="inline-block bg-[#F4F1E9] text-[#5A5A52] text-xs px-2.5 py-1 rounded-full border border-[#E0DCD1]">
+                          +{project.features.length - 3} อื่นๆ
+                        </span>
+                      )}
+                    </div>
+                    <Button
+                      asChild
+                      className="bg-[#162A2B] text-[#FDFCF7] hover:bg-[#1E3738] font-semibold rounded-full px-6"
+                    >
+                      <Link href={`/projects/${project.id}`}>
+                        ดูรายละเอียด
+                      </Link>
+                    </Button>
                   </div>
-                  <Button
-                    asChild
-                    className="bg-[#c8f94a] text-[#1a2404] hover:bg-[#b2e23b] font-bold rounded-2xl px-6 shadow-md transition-all"
-                  >
-                    <Link href={`/projects/${project.id}`}>
-                      ดูรายละเอียด
-                    </Link>
-                  </Button>
                 </div>
               </div>
             ))}
@@ -175,8 +175,8 @@ export default function ProjectsPage() {
 
       {/* Regular Projects */}
       <div className="flex items-center gap-3 mb-6">
-        <span className="w-2.5 h-2.5 rounded-full bg-[#2a2014]" />
-        <h2 className="text-2xl sm:text-3xl font-bold text-[#2a2014]">โปรเจกต์ทั้งหมด</h2>
+        <span className="w-2.5 h-2.5 rounded-full bg-[#162A2B]" />
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#162A2B]">โปรเจกต์ทั้งหมด</h2>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-20">
         {regularProjects.map((project) => (
@@ -194,27 +194,27 @@ export default function ProjectsPage() {
             <div className="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div className="mb-3 flex flex-wrap gap-2">
-                  <span className="inline-block bg-[#2a2014]/8 text-[#2a2014] text-xs font-semibold px-2.5 py-1 rounded-full border border-[#3c280f]/10">
+                  <span className="inline-block bg-[#162A2B]/8 text-[#162A2B] text-xs font-semibold px-2.5 py-1 rounded-full border border-[#3c280f]/10">
                     {project.type}
                   </span>
-                  <span className="inline-block bg-[#2a2014]/8 text-[#6e5f50] text-xs font-medium px-2.5 py-1 rounded-full border border-[#3c280f]/10">
+                  <span className="inline-block bg-[#162A2B]/8 text-[#5A5A52] text-xs font-medium px-2.5 py-1 rounded-full border border-[#3c280f]/10">
                     {project.location}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold mb-2 text-[#2a2014] group-hover:text-[#6e5f50] transition-colors">
+                <h3 className="text-xl font-bold mb-2 text-[#162A2B] group-hover:text-[#5A5A52] transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-sm text-[#6e5f50] mb-4 line-clamp-2 leading-relaxed">
+                <p className="text-sm text-[#5A5A52] mb-4 line-clamp-2 leading-relaxed">
                   {project.description}
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-6">
                   {project.features.slice(0, 3).map((feature, idx) => (
-                    <span key={idx} className="inline-block bg-white/70 text-[#44362a] text-xs px-2.5 py-0.5 rounded-full border border-[#3c280f]/8">
+                    <span key={idx} className="inline-block bg-white/70 text-[#2B2B26] text-xs px-2.5 py-0.5 rounded-full border border-[#3c280f]/8">
                       {feature}
                     </span>
                   ))}
                   {project.features.length > 3 && (
-                    <span className="inline-block bg-white/70 text-[#6e5f50] text-xs px-2 py-0.5 rounded-full border border-[#3c280f]/8">
+                    <span className="inline-block bg-white/70 text-[#5A5A52] text-xs px-2 py-0.5 rounded-full border border-[#3c280f]/8">
                       +{project.features.length - 3}
                     </span>
                   )}
@@ -223,7 +223,7 @@ export default function ProjectsPage() {
               <Button
                 asChild
                 variant="outline"
-                className="w-full rounded-2xl border-[#3c280f]/15 bg-white/80 hover:bg-[#2a2014] hover:text-[#fbf5e9] text-[#2a2014] font-semibold transition-all shadow-xs"
+                className="w-full rounded-2xl border-[#3c280f]/15 bg-white/80 hover:bg-[#162A2B] hover:text-[#FDFCF7] text-[#162A2B] font-semibold transition-all shadow-xs"
               >
                 <Link href={`/projects/${project.id}`}>
                   ดูรายละเอียด
@@ -240,7 +240,7 @@ export default function ProjectsPage() {
           <h2 className="text-2xl font-bold mb-6 text-center">ขั้นตอนการทำงานของเรา</h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="relative">
-              <div className="text-3xl font-bold text-[#2a2014] mb-2">01</div>
+              <div className="text-3xl font-bold text-[#162A2B] mb-2">01</div>
               <h3 className="text-lg font-semibold mb-2">ปรึกษาและวางแผน</h3>
               <p className="text-muted-foreground">เราเริ่มต้นด้วยการพูดคุยเพื่อเข้าใจความต้องการและไลฟ์สไตล์ของคุณ</p>
               <div className="hidden md:block absolute top-0 right-0 -mr-4 mt-2 text-zinc-300">
@@ -251,7 +251,7 @@ export default function ProjectsPage() {
               </div>
             </div>
             <div className="relative">
-              <div className="text-3xl font-bold text-[#2a2014] mb-2">02</div>
+              <div className="text-3xl font-bold text-[#162A2B] mb-2">02</div>
               <h3 className="text-lg font-semibold mb-2">ออกแบบระบบ</h3>
               <p className="text-muted-foreground">ทีมงานของเราออกแบบระบบ Smart Home ที่เหมาะสมกับบ้านและความต้องการของคุณ</p>
               <div className="hidden md:block absolute top-0 right-0 -mr-4 mt-2 text-zinc-300">
@@ -262,7 +262,7 @@ export default function ProjectsPage() {
               </div>
             </div>
             <div className="relative">
-              <div className="text-3xl font-bold text-[#2a2014] mb-2">03</div>
+              <div className="text-3xl font-bold text-[#162A2B] mb-2">03</div>
               <h3 className="text-lg font-semibold mb-2">ติดตั้งและทดสอบ</h3>
               <p className="text-muted-foreground">ทีมงานมืออาชีพของเราติดตั้งอุปกรณ์และทดสอบระบบอย่างละเอียด</p>
               <div className="hidden md:block absolute top-0 right-0 -mr-4 mt-2 text-zinc-300">
@@ -273,7 +273,7 @@ export default function ProjectsPage() {
               </div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-[#2a2014] mb-2">04</div>
+              <div className="text-3xl font-bold text-[#162A2B] mb-2">04</div>
               <h3 className="text-lg font-semibold mb-2">สอนการใช้งานและบริการหลังการขาย</h3>
               <p className="text-muted-foreground">เราสอนการใช้งานระบบและให้บริการหลังการขายตลอด 24 ชั่วโมง</p>
             </div>
@@ -288,7 +288,7 @@ export default function ProjectsPage() {
           ปรึกษาผู้เชี่ยวชาญของเราเพื่อเริ่มต้นการติดตั้ง Smart Home ในบ้านของคุณ
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild className="bg-[#2a2014] text-[#fbf5e9] hover:bg-[#3d2f20] hover:text-[#c8f94a] rounded-2xl font-semibold shadow-sm transition-all">
+          <Button asChild className="bg-[#162A2B] text-[#FDFCF7] hover:bg-[#3d2f20] hover:text-[#E5E3BC] rounded-2xl font-semibold shadow-sm transition-all">
             <Link href="/contact">
               ติดต่อเรา
             </Link>

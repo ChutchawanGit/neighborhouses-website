@@ -53,28 +53,28 @@ export function DifferenceSection() {
           </div>
         </BlurFade>
 
-        {/* Interactive AnimatedBeam Architecture Diagram */}
+        {/* Interactive AnimatedBeam Architecture Diagram (Responsive Mobile + Desktop) */}
         <BlurFade delay={0.1}>
           <div
             ref={containerRef}
-            className="relative max-w-3xl mx-auto mb-14 rounded-3xl bg-[#1E3738]/70 border border-white/10 p-6 sm:p-10 overflow-hidden"
+            className="relative max-w-3xl mx-auto mb-14 rounded-3xl bg-[#1E3738]/70 border border-white/10 p-5 sm:p-10 overflow-hidden"
           >
-            <div className="relative z-10 flex items-center justify-between gap-4 sm:gap-8">
-              {/* Left Column: Lighting & Security */}
-              <div className="flex flex-col gap-6 sm:gap-10">
+            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8">
+              {/* Left / Top Group: Lighting & Security */}
+              <div className="grid grid-cols-2 md:flex md:flex-col gap-3 sm:gap-6 w-full md:w-auto">
                 <div
                   ref={lightRef}
-                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#162A2B] border border-white/15 shadow-md"
+                  className="flex items-center justify-center md:justify-start gap-2 px-3 py-2.5 rounded-2xl bg-[#162A2B] border border-white/15 shadow-md"
                 >
                   <Lightbulb className="w-4 h-4 text-[#E5E3BC] shrink-0" />
-                  <span className="text-xs font-medium whitespace-nowrap">Smart Lighting</span>
+                  <span className="text-[11px] sm:text-xs font-medium whitespace-nowrap">Smart Lighting</span>
                 </div>
                 <div
                   ref={lockRef}
-                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#162A2B] border border-white/15 shadow-md"
+                  className="flex items-center justify-center md:justify-start gap-2 px-3 py-2.5 rounded-2xl bg-[#162A2B] border border-white/15 shadow-md"
                 >
                   <Lock className="w-4 h-4 text-[#E5E3BC] shrink-0" />
-                  <span className="text-xs font-medium whitespace-nowrap">Door Lock</span>
+                  <span className="text-[11px] sm:text-xs font-medium whitespace-nowrap">Door Lock</span>
                 </div>
               </div>
 
@@ -88,28 +88,28 @@ export function DifferenceSection() {
                 <span className="text-[9px] font-medium opacity-80">&lt; 12ms</span>
               </div>
 
-              {/* Right Column: CCTV, Climate, Audio */}
-              <div className="flex flex-col gap-4 sm:gap-6">
+              {/* Right / Bottom Group: CCTV, Climate, Audio */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:flex md:flex-col gap-3 sm:gap-5 w-full md:w-auto">
                 <div
                   ref={cctvRef}
-                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#162A2B] border border-white/15 shadow-md"
+                  className="flex items-center justify-center md:justify-start gap-2 px-3 py-2.5 rounded-2xl bg-[#162A2B] border border-white/15 shadow-md"
                 >
                   <Video className="w-4 h-4 text-[#E5E3BC] shrink-0" />
-                  <span className="text-xs font-medium whitespace-nowrap">AI CCTV 4K</span>
+                  <span className="text-[11px] sm:text-xs font-medium whitespace-nowrap">AI CCTV 4K</span>
                 </div>
                 <div
                   ref={climateRef}
-                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#162A2B] border border-white/15 shadow-md"
+                  className="flex items-center justify-center md:justify-start gap-2 px-3 py-2.5 rounded-2xl bg-[#162A2B] border border-white/15 shadow-md"
                 >
                   <Sliders className="w-4 h-4 text-[#E5E3BC] shrink-0" />
-                  <span className="text-xs font-medium whitespace-nowrap">Climate &amp; ERV</span>
+                  <span className="text-[11px] sm:text-xs font-medium whitespace-nowrap">Climate &amp; ERV</span>
                 </div>
                 <div
                   ref={audioRef}
-                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#162A2B] border border-white/15 shadow-md"
+                  className="col-span-2 sm:col-span-1 flex items-center justify-center md:justify-start gap-2 px-3 py-2.5 rounded-2xl bg-[#162A2B] border border-white/15 shadow-md"
                 >
                   <Music className="w-4 h-4 text-[#E5E3BC] shrink-0" />
-                  <span className="text-xs font-medium whitespace-nowrap">Multi-Room Audio</span>
+                  <span className="text-[11px] sm:text-xs font-medium whitespace-nowrap">Multi-Room Audio</span>
                 </div>
               </div>
             </div>

@@ -122,7 +122,7 @@ export default function BlogPage() {
         {categories.map((category) => (
           <button
             key={category.id}
-            className="min-w-fit rounded-full border border-[#3c280f]/15 bg-white/70 px-4 py-2 text-xs sm:text-sm font-medium text-[#2a2014] hover:bg-[#c8f94a] hover:text-[#1a2404] hover:border-[#c8f94a] transition-all shadow-xs"
+            className="min-w-fit rounded-full border border-[#3c280f]/15 bg-white/70 px-4 py-2 text-xs sm:text-sm font-medium text-[#162A2B] hover:bg-[#E5E3BC] hover:text-[#162A2B] hover:border-[#E5E3BC] transition-all shadow-xs"
           >
             {category.name}
           </button>
@@ -153,18 +153,18 @@ export default function BlogPage() {
               
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 text-white z-10">
                 <div className="mb-3">
-                  <span className="inline-flex items-center bg-[#c8f94a] text-[#1a2404] text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                  <span className="inline-flex items-center bg-[#E5E3BC] text-[#162A2B] text-xs font-bold px-3 py-1 rounded-full shadow-sm">
                     {post.category}
                   </span>
                 </div>
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 text-white drop-shadow-md leading-tight group-hover:text-[#c8f94a] transition-colors">
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 text-white drop-shadow-md leading-tight group-hover:text-[#E5E3BC] transition-colors">
                   {post.title}
                 </h2>
                 <div className="flex items-center text-xs sm:text-sm text-[#e5dbcc] font-medium drop-shadow-sm">
                   <span>{post.author}</span>
-                  <span className="mx-2 text-[#c8f94a]">•</span>
+                  <span className="mx-2 text-[#E5E3BC]">•</span>
                   <span>{post.date}</span>
-                  <span className="mx-2 text-[#c8f94a]">•</span>
+                  <span className="mx-2 text-[#E5E3BC]">•</span>
                   <span>{post.readTime}</span>
                 </div>
               </div>
@@ -190,14 +190,14 @@ export default function BlogPage() {
             <div className="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <div className="mb-3">
-                  <span className="inline-block bg-[#2a2014]/8 text-[#2a2014] text-xs font-semibold px-2.5 py-1 rounded-full border border-[#3c280f]/10">
+                  <span className="inline-block bg-[#162A2B]/8 text-[#162A2B] text-xs font-semibold px-2.5 py-1 rounded-full border border-[#3c280f]/10">
                     {post.category}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold mb-2 text-[#2a2014] group-hover:text-[#6e5f50] transition-colors">
+                <h3 className="text-lg font-bold mb-2 text-[#162A2B] group-hover:text-[#5A5A52] transition-colors">
                   {post.title}
                 </h3>
-                <p className="text-sm text-[#6e5f50] mb-4 line-clamp-2 leading-relaxed">
+                <p className="text-sm text-[#5A5A52] mb-4 line-clamp-2 leading-relaxed">
                   {post.excerpt}
                 </p>
               </div>
@@ -211,7 +211,7 @@ export default function BlogPage() {
                 </div>
                 <Link
                   href={`/blog/${post.id}`}
-                  className="inline-flex items-center text-sm font-semibold text-[#2a2014] hover:text-[#524131] group/link"
+                  className="inline-flex items-center text-sm font-semibold text-[#162A2B] hover:text-[#524131] group/link"
                 >
                   อ่านเพิ่มเติม
                   <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover/link:translate-x-1" />
@@ -224,12 +224,12 @@ export default function BlogPage() {
 
       <div className="oasel-glass rounded-3xl p-8 sm:p-12 border border-[#3c280f]/10 text-center">
         <div className="max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2a2014] text-[#fbf5e9] text-[10px] font-semibold tracking-widest uppercase mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#c8f94a]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#162A2B] text-[#FDFCF7] text-[10px] font-semibold tracking-widest uppercase mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E5E3BC]" />
             NEWSLETTER
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#2a2014]">สนใจรับข่าวสารและบทความใหม่ๆ</h2>
-          <p className="text-sm sm:text-base text-[#6e5f50] mb-8 leading-relaxed">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#162A2B]">สนใจรับข่าวสารและบทความใหม่ๆ</h2>
+          <p className="text-sm sm:text-base text-[#5A5A52] mb-8 leading-relaxed">
             ลงทะเบียนรับบทวิเคราะห์ เทรนด์เทคโนโลยี และโปรโมชันพิเศษเกี่ยวกับ Luxury Smart Living ก่อนใคร
           </p>
           <div className="max-w-md mx-auto">
@@ -237,12 +237,12 @@ export default function BlogPage() {
               <input
                 type="email"
                 placeholder="อีเมลของคุณ"
-                className="flex h-11 w-full rounded-2xl border border-[#3c280f]/15 bg-white/90 px-4 py-2 text-sm text-[#2a2014] placeholder:text-[#8a7b6c] focus:outline-none focus:ring-2 focus:ring-[#c8f94a]"
+                className="flex h-11 w-full rounded-2xl border border-[#3c280f]/15 bg-white/90 px-4 py-2 text-sm text-[#162A2B] placeholder:text-[#8a7b6c] focus:outline-none focus:ring-2 focus:ring-[#E5E3BC]"
                 required
               />
               <button
                 type="submit"
-                className="inline-flex h-11 shrink-0 items-center justify-center rounded-2xl bg-[#2a2014] px-6 text-sm font-semibold text-[#fbf5e9] hover:bg-[#3d2f20] hover:text-[#c8f94a] transition-colors shadow-sm"
+                className="inline-flex h-11 shrink-0 items-center justify-center rounded-2xl bg-[#162A2B] px-6 text-sm font-semibold text-[#FDFCF7] hover:bg-[#3d2f20] hover:text-[#E5E3BC] transition-colors shadow-sm"
               >
                 สมัครรับข่าวสาร
               </button>

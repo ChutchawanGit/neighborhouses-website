@@ -31,9 +31,9 @@ export function Footer() {
   return (
     <footer className="bg-[#162A2B] text-[#FDFCF7] border-t border-white/10">
       <div className="container py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-white/10">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 md:gap-10 pb-12 border-b border-white/10">
           {/* Brand & Credentials Column */}
-          <div className="lg:col-span-2">
+          <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <Link href="/" className="inline-flex items-center gap-3 mb-5">
               <div className="w-9 h-9 rounded-full bg-[#E5E3BC] text-[#162A2B] flex items-center justify-center font-serif font-bold text-sm">
                 nh

@@ -156,15 +156,15 @@ export function SideRail() {
       <div>
         <div className="flex items-center justify-between px-2 py-2 mb-4 border-b border-[#3c280f]/10 pb-3">
           <Link href="/" className="flex items-center gap-3 overflow-hidden">
-            <div className="w-10 h-10 rounded-2xl bg-[#2a2014] flex items-center justify-center shrink-0 shadow-md">
-              <span className="font-extrabold text-sm tracking-tighter text-[#c8f94a]">NH</span>
+            <div className="w-10 h-10 rounded-2xl bg-[#162A2B] flex items-center justify-center shrink-0 shadow-md">
+              <span className="font-extrabold text-sm tracking-tighter text-[#E5E3BC]">NH</span>
             </div>
             {isExpanded && (
               <div className="flex flex-col whitespace-nowrap overflow-hidden transition-opacity duration-200">
-                <span className="font-semibold text-sm tracking-tight text-[#2a2014] leading-tight">
+                <span className="font-semibold text-sm tracking-tight text-[#162A2B] leading-tight">
                   Neighbor Houses
                 </span>
-                <span className="text-[10px] uppercase tracking-widest text-[#6e5f50] font-medium">
+                <span className="text-[10px] uppercase tracking-widest text-[#5A5A52] font-medium">
                   Smart Living
                 </span>
               </div>
@@ -174,7 +174,7 @@ export function SideRail() {
           {isExpanded && (
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="text-[#6e5f50] hover:text-[#2a2014] p-1 rounded-lg hover:bg-black/5 transition"
+              className="text-[#5A5A52] hover:text-[#162A2B] p-1 rounded-lg hover:bg-black/5 transition"
               title="Toggle width"
             >
               <PanelLeftClose className="w-4 h-4" />
@@ -199,14 +199,14 @@ export function SideRail() {
                   href={tab.href}
                   className={`flex items-center gap-3.5 px-3 py-2.5 rounded-2xl transition-all duration-200 group ${
                     active
-                      ? "bg-[#c8f94a] text-[#1a2404] font-semibold shadow-[0_2px_12px_rgba(200,249,74,0.4)]"
-                      : "text-[#44362a] hover:bg-[#fff9ed]/80 hover:text-[#2a2014]"
+                      ? "bg-[#E5E3BC] text-[#162A2B] font-semibold shadow-[0_2px_12px_rgba(200,249,74,0.4)]"
+                      : "text-[#2B2B26] hover:bg-[#FAF8F2]/80 hover:text-[#162A2B]"
                   }`}
                 >
                   <div className="relative shrink-0 flex items-center justify-center w-6 h-6">
-                    <Icon className={`w-5 h-5 transition-transform duration-200 group-hover:scale-110 ${active ? "text-[#1a2404]" : "text-[#44362a]"}`} />
+                    <Icon className={`w-5 h-5 transition-transform duration-200 group-hover:scale-110 ${active ? "text-[#162A2B]" : "text-[#2B2B26]"}`} />
                     {active && !isExpanded && (
-                      <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#1a2404]" />
+                      <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#162A2B]" />
                     )}
                   </div>
 
@@ -216,7 +216,7 @@ export function SideRail() {
                         <span className="text-xs font-semibold tracking-tight leading-tight">
                           {tab.name}
                         </span>
-                        <span className={`text-[10px] font-normal leading-tight ${active ? "text-[#1a2404]/80" : "text-[#786857]"}`}>
+                        <span className={`text-[10px] font-normal leading-tight ${active ? "text-[#162A2B]/80" : "text-[#786857]"}`}>
                           {tab.thaiName}
                         </span>
                       </div>
@@ -225,8 +225,8 @@ export function SideRail() {
                         <span
                           className={`text-[9px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded-full ${
                             active
-                              ? "bg-[#1a2404] text-[#c8f94a]"
-                              : "bg-[#e8dcce] text-[#44362a]"
+                              ? "bg-[#162A2B] text-[#E5E3BC]"
+                              : "bg-[#e8dcce] text-[#2B2B26]"
                           }`}
                         >
                           {tab.badge}
@@ -244,7 +244,7 @@ export function SideRail() {
                     }`}
                   >
                     <div className="px-2.5 py-1 mb-1 border-b border-[#3c280f]/10">
-                      <span className="text-[10px] uppercase font-bold tracking-widest text-[#6e5f50]">
+                      <span className="text-[10px] uppercase font-bold tracking-widest text-[#5A5A52]">
                         {tab.name}
                       </span>
                     </div>
@@ -255,8 +255,8 @@ export function SideRail() {
                           href={sub.href}
                           className={`px-3 py-1.5 rounded-xl text-xs transition-colors ${
                             pathname === sub.href
-                              ? "bg-[#c8f94a] text-[#1a2404] font-semibold"
-                              : "text-[#44362a] hover:bg-black/5 hover:text-[#2a2014]"
+                              ? "bg-[#E5E3BC] text-[#162A2B] font-semibold"
+                              : "text-[#2B2B26] hover:bg-black/5 hover:text-[#162A2B]"
                           }`}
                         >
                           {sub.name}
@@ -274,21 +274,21 @@ export function SideRail() {
       {/* Rail Bottom: System Status & Consultation */}
       <div className="pt-3 border-t border-[#3c280f]/10 flex flex-col gap-2">
         {isExpanded ? (
-          <div className="p-3 rounded-2xl bg-[#fff9ed]/90 border border-[#3c280f]/10">
+          <div className="p-3 rounded-2xl bg-[#FAF8F2]/90 border border-[#3c280f]/10">
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[10px] uppercase font-bold tracking-widest text-[#2a2014]">
+              <span className="text-[10px] uppercase font-bold tracking-widest text-[#162A2B]">
                 Matter &amp; KNX Ready
               </span>
             </div>
-            <p className="text-[11px] text-[#6e5f50] leading-tight font-light mb-2">
+            <p className="text-[11px] text-[#5A5A52] leading-tight font-light mb-2">
               Bespoke luxury smart home engineering
             </p>
             <a
               href="tel:021234567"
-              className="inline-flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-[#2a2014] text-[#fbf5e9] text-xs font-semibold hover:bg-[#44362a] transition shadow-sm"
+              className="inline-flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-[#162A2B] text-[#FDFCF7] text-xs font-semibold hover:bg-[#2B2B26] transition shadow-sm"
             >
-              <Phone className="w-3.5 h-3.5 text-[#c8f94a]" />
+              <Phone className="w-3.5 h-3.5 text-[#E5E3BC]" />
               <span>02-123-4567</span>
             </a>
           </div>
@@ -300,7 +300,7 @@ export function SideRail() {
             />
             <a
               href="tel:021234567"
-              className="w-10 h-10 rounded-2xl bg-[#2a2014] text-[#c8f94a] flex items-center justify-center hover:scale-105 transition shadow-sm"
+              className="w-10 h-10 rounded-2xl bg-[#162A2B] text-[#E5E3BC] flex items-center justify-center hover:scale-105 transition shadow-sm"
               title="Call Studio: 02-123-4567"
             >
               <Phone className="w-4 h-4" />

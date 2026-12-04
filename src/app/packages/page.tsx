@@ -163,8 +163,8 @@ export default function PackagesPage() {
                   asChild 
                   className={`w-full rounded-2xl h-12 font-semibold transition-all ${
                     pkg.popular 
-                    ? 'bg-[#2a2014] text-[#fbf5e9] hover:bg-[#3d2f20] hover:text-[#c8f94a] shadow-md' 
-                    : 'bg-white/80 hover:bg-[#2a2014] hover:text-[#fbf5e9] text-[#2a2014] border border-[#3c280f]/15'
+                    ? 'bg-[#162A2B] text-[#FDFCF7] hover:bg-[#3d2f20] hover:text-[#E5E3BC] shadow-md' 
+                    : 'bg-white/80 hover:bg-[#162A2B] hover:text-[#FDFCF7] text-[#162A2B] border border-[#3c280f]/15'
                   }`}
                 >
                   <Link href={pkg.href}>
@@ -181,18 +181,18 @@ export default function PackagesPage() {
 
       <div className="oasel-glass p-8 sm:p-12 rounded-3xl border border-[#3c280f]/10 shadow-sm">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#2a2014]">มีคำถามเกี่ยวกับแพ็คเกจของเรา?</h2>
-          <p className="text-[#6e5f50] text-sm sm:text-base mb-8 leading-relaxed">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#162A2B]">มีคำถามเกี่ยวกับแพ็คเกจของเรา?</h2>
+          <p className="text-[#5A5A52] text-sm sm:text-base mb-8 leading-relaxed">
             หากคุณมีคำถามเพิ่มเติมเกี่ยวกับแพ็คเกจ หรือต้องการคำแนะนำในการเลือกแพ็คเกจที่เหมาะสมกับโครงสร้างบ้านของคุณ
             ทีมงานวิศวกรของเรายินดีให้คำปรึกษา
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild className="bg-[#2a2014] text-[#fbf5e9] hover:bg-[#3d2f20] hover:text-[#c8f94a] rounded-2xl h-12 px-8 font-semibold shadow-md transition-all">
+            <Button asChild className="bg-[#162A2B] text-[#FDFCF7] hover:bg-[#3d2f20] hover:text-[#E5E3BC] rounded-2xl h-12 px-8 font-semibold shadow-md transition-all">
               <Link href="/contact">
                 ติดต่อเรา
               </Link>
             </Button>
-            <Button asChild variant="outline" className="border-[#3c280f]/15 bg-white/80 hover:bg-[#2a2014] hover:text-[#fbf5e9] text-[#2a2014] rounded-2xl h-12 px-8 font-semibold transition-all">
+            <Button asChild variant="outline" className="border-[#3c280f]/15 bg-white/80 hover:bg-[#162A2B] hover:text-[#FDFCF7] text-[#162A2B] rounded-2xl h-12 px-8 font-semibold transition-all">
               <Link href="/faq">
                 คำถามที่พบบ่อย
               </Link>
