@@ -14,9 +14,9 @@ export function CTASection() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5E6C5B] mb-3">
                 PRIVATE CONSULTATION
               </p>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#2B2B26] leading-[1.2] mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#2B2B26] leading-[1.28] mb-4">
                 วางแผนระบบบ้านอัจฉริยะกับทีมวิศวกร
-                <span className="block mt-1 font-serif italic font-normal text-[#5E6C5B]">
+                <span className="block mt-2 font-medium text-[#5E6C5B]">
                   สำรวจหน้างานและให้คำปรึกษาฟรี ไม่มีข้อผูกมัด
                 </span>
               </h2>

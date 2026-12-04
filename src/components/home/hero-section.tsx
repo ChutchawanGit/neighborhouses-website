@@ -39,9 +39,9 @@ export function HeroSection() {
               ARCHITECTURAL SMART HOME ENGINEERING
             </p>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[52px] font-semibold tracking-tight text-[#2B2B26] leading-[1.14] mb-5">
+            <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#2B2B26] leading-[1.28] mb-5">
               บ้านที่เข้าใจจังหวะชีวิตคุณ
-              <span className="block mt-1 font-serif italic font-normal text-[#5E6C5B]">
+              <span className="block mt-2 font-medium text-[#5E6C5B]">
                 โดยไม่ต้องปรับตัวเข้าหาเทคโนโลยี
               </span>
             </h1>

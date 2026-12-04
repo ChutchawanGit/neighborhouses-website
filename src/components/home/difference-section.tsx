@@ -34,9 +34,9 @@ export function DifferenceSection() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E5E3BC] mb-4">
             THE DIFFERENCE
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight leading-[1.18] mb-5">
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight leading-[1.28] mb-5">
             อุปกรณ์ทั่วไปเชื่อมแค่ Wi-Fi
-            <span className="block mt-1 font-serif italic font-normal text-[#E5E3BC]">
+            <span className="block mt-2 font-medium text-[#E5E3BC]">
               ระบบของเราวางโครงสร้างเหมือนงานวิศวกรรมอาคาร
             </span>
           </h2>

@@ -10,9 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Prompt"', 'system-ui', 'sans-serif'],
-        serif: ['"Libre Baskerville"', '"Noto Serif Thai"', 'Georgia', 'serif'],
-        prompt: ['"Prompt"', 'sans-serif'],
+        sans: ['"IBM Plex Sans Thai"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"IBM Plex Sans Thai"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        prompt: ['"IBM Plex Sans Thai"', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',

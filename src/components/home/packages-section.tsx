@@ -74,9 +74,9 @@ export function PackagesSection() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5E6C5B] mb-3">
               TRANSPARENT PACKAGES
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#2B2B26] leading-[1.18]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-[#2B2B26] leading-[1.28]">
               แพ็คเกจติดตั้งมาตรฐานสากล
-              <span className="block mt-1 font-serif italic font-normal text-[#5E6C5B]">
+              <span className="block mt-2 font-medium text-[#5E6C5B]">
                 ระบุขอบเขตและราคาชัดเจนตั้งแต่ต้น
               </span>
             </h2>

@@ -41,9 +41,9 @@ export function ProcessSection() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E5E3BC] mb-3">
             HOW WE WORK
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.18]">
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight leading-[1.28]">
             4 ขั้นตอนการทำงานอย่างเป็นระบบ
-            <span className="block mt-1 font-serif italic font-normal text-[#E5E3BC]">
+            <span className="block mt-2 font-medium text-[#E5E3BC]">
               ชัดเจนตั้งแต่แบบร่างจนถึงวันส่งมอบ
             </span>
           </h2>

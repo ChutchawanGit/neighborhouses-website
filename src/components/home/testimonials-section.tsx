@@ -41,9 +41,9 @@ export function TestimonialsSection() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5E6C5B] mb-3">
             FROM HOMEOWNERS
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#2B2B26] leading-[1.18]">
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-[#2B2B26] leading-[1.28]">
             ความไว้วางใจจากเจ้าของบ้าน
-            <span className="block mt-1 font-serif italic font-normal text-[#5E6C5B]">
+            <span className="block mt-2 font-medium text-[#5E6C5B]">
               ที่ใช้งานจริงในชีวิตประจำวัน
             </span>
           </h2>
@@ -56,7 +56,7 @@ export function TestimonialsSection() {
               className="rounded-3xl bg-[#FAF8F2] p-8 border border-[#E0DCD1] flex flex-col justify-between"
             >
               <div>
-                <p className="font-serif italic text-[#2B2B26] text-base sm:text-lg leading-relaxed mb-6">
+                <p className="text-[#2B2B26] text-base leading-[1.75] font-normal mb-6">
                   “{t.quote}”
                 </p>
               </div>
