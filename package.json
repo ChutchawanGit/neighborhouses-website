@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev -H 0.0.0.0 --turbopack",
     "build": "next build",
+    "build:hostatom": "NEXT_PUBLIC_BASE_PATH='' NEXT_PUBLIC_SITE_URL='https://neighborhouses.com' next build && cd out && zip -r ../neighborhouses-hostatom.zip .",
     "predeploy": "npm run build && touch out/.nojekyll",
     "deploy": "gh-pages -d out -b gh-pages --dotfiles --nojekyll",
     "start": "next start",

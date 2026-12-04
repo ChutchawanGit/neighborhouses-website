@@ -4,6 +4,9 @@ import ClientBody from "./ClientBody";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '/neighborhouses-website';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://chutchawangit.github.io/neighborhouses-website/';
+
 export const metadata: Metadata = {
   title: "Neighbor Houses — Architectural Smart Home Engineering",
   description: "ออกแบบและติดตั้งระบบบ้านอัจฉริยะมาตรฐานวิศวกรรมสถาปัตยกรรม KNX, Matter และ Apple HomeKit พร้อมรับประกัน On-Site สูงสุด 5 ปี",
@@ -18,14 +21,14 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://chutchawangit.github.io/neighborhouses-website/'),
+  metadataBase: new URL(siteUrl),
   alternates: {
     canonical: '/',
   },
   openGraph: {
     title: "Neighbor Houses — Architectural Smart Home Engineering",
     description: "ออกแบบและติดตั้งระบบบ้านอัจฉริยะมาตรฐานวิศวกรรมสถาปัตยกรรม ทำงานเสถียรแบบ Local-First ไร้ค่าบริการรายเดือน",
-    url: 'https://chutchawangit.github.io/neighborhouses-website/',
+    url: siteUrl,
     siteName: 'Neighbor Houses',
     locale: 'th_TH',
     type: 'website',
@@ -37,7 +40,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/neighborhouses-website/favicon.svg', type: 'image/svg+xml' },
+      { url: `${basePath}/favicon.svg`, type: 'image/svg+xml' },
     ],
   },
 };
