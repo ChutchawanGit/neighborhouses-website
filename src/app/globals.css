@@ -107,3 +107,12 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #5E6C5B;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-shimmer-slide,
+  .animate-spin-around,
+  .animate-border-beam {
+    animation: none !important;
+  }
+}
