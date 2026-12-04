@@ -1,78 +1,78 @@
 "use client";
 
-import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const testimonials = [
   {
     quote:
-      "งานติดตั้งมีความเป็นมืออาชีพสูงมาก ทีมวิศวกรประสานงานกับอินทีเรียตั้งแต่ช่วงเดินท่อไฟ ทำให้สวิตช์และอุปกรณ์ทุกจุดกลมกลืนกับผนังบ้าน ไม่รกตาเลยครับ",
+      "ทีมวิศวกรประสานงานกับอินทีเรียตั้งแต่ช่วงเดินท่อไฟ ทำให้สวิตช์และอุปกรณ์ทุกจุดกลมกลืนกับผนังบ้าน ไม่รกตาเลยครับ",
     author: "คุณสมศักดิ์ จิตรสุขใส",
-    title: "เจ้าของบ้านเดี่ยว จ.นนทบุรี",
-    scope: "The Sovereign Bespoke · KNX + Lighting",
+    scope: "บ้านเดี่ยว จ.นนทบุรี · KNX + Smart Lighting",
   },
   {
     quote:
-      "ประทับใจตรงที่ระบบทำงานได้เร็วและเสถียร แม้ช่วงที่เน็ตบ้านมีปัญหาก็ยังกดเปิด-ปิดไฟและเช็คกล้องในบ้านได้ตามปกติ บริการหลังการขายตอบไวมากค่ะ",
+      "ระบบทำงานเร็วและเสถียรมาก แม้ช่วงที่เน็ตบ้านมีปัญหาก็ยังกดเปิด-ปิดไฟและเช็คกล้องได้ตามปกติ บริการหลังการขายตอบไวมากค่ะ",
     author: "คุณพิมพ์มาดา วิริยะพันธ์",
-    title: "เจ้าของเพนท์เฮาส์ สุขุมวิท กรุงเทพฯ",
-    scope: "The Manor Signature · Security + CCTV 4K",
-  },
-  {
-    quote:
-      "ทางรีสอร์ทต้องการระบบเสียงและแสงที่ควบคุมง่ายสำหรับพนักงาน Neighbor Houses ออกแบบหน้าจอควบคุมให้กดปุ่มเดียวจบ แขกที่มาพักชื่นชมมากครับ",
-    author: "คุณนพรัตน์ สุขสวัสดิ์",
-    title: "เจ้าของธุรกิจบูทีครีสอร์ท จ.เชียงใหม่",
-    scope: "Commercial Integration · Audio + Automation",
-  },
-  {
-    quote:
-      "ชอบที่สุดคือไม่มีค่าบริการรายเดือนแอบแฝง และคุณพ่อคุณแม่ใช้งานง่ายมาก ไม่ต้องคอยเปิดหลายแอปเหมือนเมื่อก่อน ช่วยประหยัดค่าไฟได้ชัดเจนด้วยครับ",
-    author: "คุณวิชัย เจริญทรัพย์",
-    title: "เจ้าของบ้านพักอาศัย จ.ปทุมธานี",
-    scope: "The Manor Signature · Climate + Lighting",
+    scope: "เพนท์เฮาส์ สุขุมวิท · Security + AI CCTV 4K",
   },
 ];
 
 export function TestimonialsSection() {
   return (
-    <section className="bg-[#F4F1E9] text-[#2B2B26] py-16 md:py-24 border-b border-[#E0DCD1]">
+    <section className="bg-[#F4F1E9] text-[#2B2B26] py-20 md:py-28">
       <div className="container">
         <div className="max-w-2xl mb-12">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5E6C5B] mb-3">
-            FROM HOMEOWNERS
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5E6C5B] mb-3">
+            CLIENT STORIES
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-[#2B2B26] leading-[1.28]">
-            ความไว้วางใจจากเจ้าของบ้าน
-            <span className="block mt-2 font-medium text-[#5E6C5B]">
-              ที่ใช้งานจริงในชีวิตประจำวัน
-            </span>
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#2B2B26] leading-[1.3]">
+            เสียงจากเจ้าของบ้านที่ใช้งานจริง
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
           {testimonials.map((t, idx) => (
             <div
               key={idx}
-              className="rounded-3xl bg-[#FAF8F2] p-8 border border-[#E0DCD1] flex flex-col justify-between"
+              className="rounded-3xl bg-[#FAF8F2] p-8 sm:p-10 border border-[#E0DCD1] flex flex-col justify-between"
             >
-              <div>
-                <p className="text-[#2B2B26] text-base leading-[1.75] font-normal mb-6">
-                  “{t.quote}”
-                </p>
-              </div>
+              <p className="text-[#2B2B26] text-base sm:text-lg leading-[1.8] mb-8">
+                “{t.quote}”
+              </p>
 
               <div className="pt-5 border-t border-[#E0DCD1] flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h4 className="font-semibold text-sm text-[#2B2B26]">{t.author}</h4>
-                  <p className="text-xs text-[#5A5A52] mt-0.5">{t.title}</p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-[#F4F1E9] text-[#5E6C5B] border border-[#E0DCD1]">
+                <span className="font-semibold text-sm text-[#2B2B26]">{t.author}</span>
+                <span className="inline-flex items-center gap-1.5 text-xs text-[#5E6C5B]">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>{t.scope}</span>
                 </span>
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Minimal, High-Trust Consultation CTA */}
+        <div className="rounded-3xl bg-[#FAF8F2] border border-[#E0DCD1] p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#2B2B26] leading-[1.3] mb-2">
+              พร้อมวางแผนระบบสำหรับบ้านของคุณ?
+            </h3>
+            <p className="text-sm sm:text-base text-[#5A5A52]">
+              นัดทีมวิศวกรเข้าสำรวจหน้างานและประเมินงบประมาณฟรี ไม่มีข้อผูกมัด
+            </p>
+          </div>
+          <Button
+            asChild
+            size="lg"
+            className="rounded-full bg-[#162A2B] text-[#FDFCF7] hover:bg-[#1E3738] px-8 py-6 h-auto text-sm font-semibold shrink-0"
+          >
+            <Link href="/contact" className="inline-flex items-center gap-2">
+              <span>นัดสำรวจหน้างานฟรี</span>
+              <ArrowRight className="w-4 h-4 text-[#E5E3BC]" />
+            </Link>
+          </Button>
         </div>
       </div>
     </section>
