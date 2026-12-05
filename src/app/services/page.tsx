@@ -83,7 +83,7 @@ const services = [
     title: "ระบบกล้องวงจรปิด",
     description: "กล้องวงจรปิดความละเอียดสูง ดูภาพสดผ่านมือถือได้ทุกที่ พร้อมระบบแจ้งเตือนเมื่อตรวจพบความเคลื่อนไหว บันทึกวิดีโอคมชัดทั้งกลางวันและกลางคืน",
     href: "/services/cctv",
-    image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=2574&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=1600&auto=format&fit=crop",
   },
   {
     icon: (
@@ -95,7 +95,7 @@ const services = [
     title: "ระบบรักษาความปลอดภัย",
     description: "ระบบล็อคประตูอัจฉริยะ เซ็นเซอร์ตรวจจับการบุกรุก และระบบแจ้งเตือนภัยครบวงจร เพิ่มความปลอดภัยให้กับบ้านคุณตลอด 24 ชั่วโมง",
     href: "/services/security",
-    image: "https://images.unsplash.com/photo-1531825752534-71484b0175ba?q=80&w=2574&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1582139329536-e7284fece509?q=80&w=1600&auto=format&fit=crop",
   },
 ];
 

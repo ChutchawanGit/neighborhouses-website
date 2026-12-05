@@ -201,15 +201,15 @@ export default function AppliancesControlPage() {
 
       <section className="bg-[#162A2B] p-10 sm:p-14 rounded-3xl text-white border border-white/10 shadow-2xl">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4 text-black">สิ่งที่ควรรู้เกี่ยวกับระบบควบคุมเครื่องใช้ไฟฟ้า</h2>
-          <p className="text-xl text-zinc-800 mb-8">
+          <h2 className="text-3xl font-bold mb-4 text-[#FDFCF7]">สิ่งที่ควรรู้เกี่ยวกับระบบควบคุมเครื่องใช้ไฟฟ้า</h2>
+          <p className="text-lg sm:text-xl text-[#FDFCF7]/80 mb-8">
             ระบบควบคุมเครื่องใช้ไฟฟ้าช่วยให้การจัดการอุปกรณ์ในบ้านเป็นเรื่องง่าย สะดวก และประหยัดพลังงาน
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild className="bg-black text-white hover:bg-zinc-800">
+            <Button asChild className="bg-[#E5E3BC] text-[#162A2B] hover:bg-[#d8d6a8] font-semibold rounded-full px-7">
               <Link href="/guide">คู่มือการใช้งาน</Link>
             </Button>
-            <Button asChild variant="outline" className="bg-transparent border-black text-black hover:bg-black/5">
+            <Button asChild variant="outline" className="bg-transparent border-white/25 text-[#FDFCF7] hover:bg-white/10 rounded-full px-7">
               <Link href="/faq">คำถามที่พบบ่อย</Link>
             </Button>
           </div>
