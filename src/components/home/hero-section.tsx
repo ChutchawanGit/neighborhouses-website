@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Blinds,
+  Lightbulb,
   Moon,
   ShieldCheck,
   Sparkles,
@@ -24,66 +26,88 @@ interface ScenePreset {
   icon: React.ElementType;
   kelvin: string;
   defaultBrightness: number;
+  pendantOn: boolean;
+  coveOn: boolean;
+  curtainClosedPct: number; // 0 = open, 100 = fully closed
   temp: string;
-  curtain: string;
   security: string;
-  overlayClass: string;
-  ambientGlow: string;
+  lampColor: string;
+  coneColor: string;
+  roomTint: string;
 }
 
 const scenes: ScenePreset[] = [
   {
     id: "morning",
     label: "MORNING",
-    thaiLabel: "แสงเช้าสดใส",
+    thaiLabel: "แสงเช้าธรรมชาติ",
     icon: Sun,
     kelvin: "5000K",
     defaultBrightness: 95,
+    pendantOn: true,
+    coveOn: false,
+    curtainClosedPct: 8,
     temp: "25°C",
-    curtain: "เปิด 100%",
     security: "Disarmed",
-    overlayClass: "from-[#162A2B]/65 via-[#162A2B]/20 to-amber-100/10",
-    ambientGlow: "rgba(255, 248, 220, 0.28)",
+    lampColor: "#FFFDF5",
+    coneColor: "rgba(255, 252, 240, 0.42)",
+    roomTint: "rgba(255, 250, 235, 0.06)",
   },
   {
     id: "focus",
     label: "FOCUS",
-    thaiLabel: "โหมดทำงาน",
+    thaiLabel: "แสงทำงานคมชัด",
     icon: Zap,
     kelvin: "4000K",
-    defaultBrightness: 82,
+    defaultBrightness: 84,
+    pendantOn: true,
+    coveOn: true,
+    curtainClosedPct: 35,
     temp: "24°C",
-    curtain: "เปิด 65%",
     security: "Perimeter",
-    overlayClass: "from-[#162A2B]/75 via-[#162A2B]/35 to-sky-200/10",
-    ambientGlow: "rgba(229, 227, 188, 0.22)",
+    lampColor: "#FFF7E0",
+    coneColor: "rgba(255, 244, 214, 0.45)",
+    roomTint: "rgba(229, 227, 188, 0.08)",
   },
   {
     id: "lounge",
     label: "LOUNGE",
-    thaiLabel: "พักผ่อนยามเย็น",
+    thaiLabel: "อบอุ่นยามเย็น",
     icon: Sunset,
     kelvin: "2700K",
-    defaultBrightness: 52,
+    defaultBrightness: 64,
+    pendantOn: true,
+    coveOn: true,
+    curtainClosedPct: 72,
     temp: "23°C",
-    curtain: "ปิด 80%",
     security: "Perimeter",
-    overlayClass: "from-[#101E1F]/85 via-[#241B10]/45 to-amber-500/20",
-    ambientGlow: "rgba(214, 190, 138, 0.35)",
+    lampColor: "#FFD98A",
+    coneColor: "rgba(255, 198, 102, 0.52)",
+    roomTint: "rgba(255, 178, 72, 0.14)",
   },
   {
     id: "guard",
     label: "NIGHT GUARD",
-    thaiLabel: "คุ้มกันยามค่ำคืน",
+    thaiLabel: "โหมดค่ำคืน & คุ้มกัน",
     icon: Moon,
     kelvin: "2200K",
-    defaultBrightness: 24,
+    defaultBrightness: 28,
+    pendantOn: false,
+    coveOn: true,
+    curtainClosedPct: 96,
     temp: "24°C",
-    curtain: "ปิดสนิท",
     security: "Armed 24/7",
-    overlayClass: "from-[#0A1415]/92 via-[#0F1E1F]/70 to-[#162A2B]/40",
-    ambientGlow: "rgba(94, 108, 91, 0.25)",
+    lampColor: "#FFB45C",
+    coneColor: "rgba(255, 152, 62, 0.4)",
+    roomTint: "rgba(10, 22, 24, 0.42)",
   },
+];
+
+// Exact coordinates matching the 3 hanging pendant fixtures in the room photo
+const pendantFixtures = [
+  { left: "63.8%", top: "45.6%" },
+  { left: "67.8%", top: "45.6%" },
+  { left: "71.8%", top: "45.6%" },
 ];
 
 const partners = [
@@ -99,43 +123,48 @@ const partners = [
 
 export function HeroSection() {
   const [activeSceneId, setActiveSceneId] = useState<string>("lounge");
-  const [brightness, setBrightness] = useState<number>(52);
+  const [brightness, setBrightness] = useState<number>(64);
+  const [pendantOn, setPendantOn] = useState<boolean>(true);
+  const [coveOn, setCoveOn] = useState<boolean>(true);
+  const [curtainClosed, setCurtainClosed] = useState<number>(72);
 
   const activeScene = scenes.find((s) => s.id === activeSceneId) ?? scenes[2];
 
   const handleSceneChange = (scene: ScenePreset) => {
     setActiveSceneId(scene.id);
     setBrightness(scene.defaultBrightness);
+    setPendantOn(scene.pendantOn);
+    setCoveOn(scene.coveOn);
+    setCurtainClosed(scene.curtainClosedPct);
   };
 
-  // Map 15-100 brightness slider to subtle realistic photo brightness
-  const imageBrightness = 0.42 + (brightness / 100) * 0.65;
-  const warmthSepia =
-    activeScene.id === "lounge"
-      ? 0.24
-      : activeScene.id === "guard"
-      ? 0.1
-      : activeScene.id === "morning"
-      ? 0.02
-      : 0.06;
+  // Realistic lighting physics: room base exposure reacts to curtain openness + active lamps
+  const daylightContribution = ((100 - curtainClosed) / 100) * 0.42;
+  const lampContribution =
+    ((pendantOn ? 0.34 : 0) + (coveOn ? 0.22 : 0)) * (brightness / 100);
+  const effectiveExposure = Math.min(
+    1.12,
+    Math.max(0.32, 0.34 + daylightContribution + lampContribution)
+  );
+  const lampOpacity = Math.max(0.15, brightness / 100);
 
   return (
-    <section className="relative overflow-hidden bg-[#0E1D1E] text-[#FDFCF7] pt-8 pb-12 md:pt-14 md:pb-16">
-      {/* Subtle architectural grid lines */}
+    <section className="relative overflow-hidden bg-[#0D1A1B] text-[#FDFCF7] pt-8 pb-12 md:pt-14 md:pb-16">
+      {/* Architectural blueprint grid lines */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
             "linear-gradient(to right, #E5E3BC 1px, transparent 1px), linear-gradient(to bottom, #E5E3BC 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
+          backgroundSize: "64px 64px",
         }}
       />
 
       <div className="container relative z-10">
-        {/* Top Telemetry HUD Strip (Jaguar Racing precision) */}
+        {/* Top Telemetry HUD Strip */}
         <BlurFade delay={0.04}>
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-white/10 text-[11px] font-mono tracking-[0.14em] uppercase text-[#E5E3BC]/80">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-8 border-b border-white/10 text-[11px] font-mono tracking-[0.14em] uppercase text-[#E5E3BC]/80">
             <div className="flex items-center gap-2.5">
               <span className="w-2 h-2 rounded-full bg-[#D6BE8A] animate-pulse" />
               <span>ARCHITECTURAL SMART LIVING</span>
@@ -147,12 +176,11 @@ export function HeroSection() {
           </div>
         </BlurFade>
 
-        {/* Main 12-Column Editorial + Live Room Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left 6 Cols: Crisp Balanced Copy & CTAs */}
-          <div className="lg:col-span-6">
-            <BlurFade delay={0.1}>
-              <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-[#FDFCF7] leading-[1.24] text-balance mb-5">
+          {/* Left 5 Cols: Editorial Headline & Metrics */}
+          <div className="lg:col-span-5">
+            <BlurFade delay={0.08}>
+              <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#FDFCF7] leading-[1.26] text-balance mb-5">
                 บ้านที่รับรู้ทุกจังหวะชีวิต
                 <span className="block mt-2 font-medium text-[#D6BE8A]">
                   มาตรฐานวิศวกรรมสถาปัตยกรรม
@@ -160,19 +188,18 @@ export function HeroSection() {
               </h1>
             </BlurFade>
 
-            <BlurFade delay={0.18}>
-              <p className="text-sm sm:text-base lg:text-lg text-[#FDFCF7]/75 leading-relaxed max-w-xl text-balance mb-8">
-                ผสานระบบแสง อุณหภูมิ เสียง และความปลอดภัยเข้ากับโครงสร้างบ้านตั้งแต่ขั้นวางผัง
+            <BlurFade delay={0.14}>
+              <p className="text-sm sm:text-base text-[#FDFCF7]/75 leading-relaxed max-w-lg text-balance mb-8">
+                ผสานแสง อุณหภูมิ ม่านไฟฟ้า และความปลอดภัยเข้ากับโครงสร้างบ้านตั้งแต่ขั้นวางผัง
                 ทำงานเสถียรแบบ Local-First ไร้ค่าบริการรายเดือน
               </p>
             </BlurFade>
 
-            {/* Primary & Secondary CTAs */}
-            <BlurFade delay={0.24}>
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
+            <BlurFade delay={0.2}>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-9">
                 <Link href="/contact" className="inline-flex">
                   <ShimmerButton
-                    className="w-full sm:w-auto px-8 py-4 text-sm text-[#162A2B]"
+                    className="w-full sm:w-auto px-7 py-4 text-sm text-[#162A2B]"
                     shimmerColor="#FFFFFF"
                     background="#D6BE8A"
                   >
@@ -187,15 +214,14 @@ export function HeroSection() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="rounded-full bg-transparent border-white/25 text-[#FDFCF7] hover:bg-white/10 hover:text-[#FDFCF7] px-7 py-6 h-auto text-sm font-medium"
+                  className="rounded-full bg-transparent border-white/25 text-[#FDFCF7] hover:bg-white/10 hover:text-[#FDFCF7] px-6 py-6 h-auto text-sm font-medium"
                 >
-                  <Link href="/calculator">คำนวณงบประมาณเบื้องต้น</Link>
+                  <Link href="/calculator">คำนวณงบประมาณ</Link>
                 </Button>
               </div>
             </BlurFade>
 
-            {/* 3 Sharp Architectural Metrics */}
-            <BlurFade delay={0.3}>
+            <BlurFade delay={0.26}>
               <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
                 <div>
                   <p className="text-2xl sm:text-3xl font-bold text-[#FDFCF7]">
@@ -219,73 +245,167 @@ export function HeroSection() {
             </BlurFade>
           </div>
 
-          {/* Right 6 Cols: Live Interactive Architectural Room Stage */}
-          <div className="lg:col-span-6">
-            <BlurFade delay={0.18}>
-              <div className="rounded-3xl overflow-hidden border border-white/15 bg-[#162A2B] shadow-2xl">
-                {/* Live Lit Room Viewport */}
-                <div className="relative aspect-[16/11] sm:aspect-[16/10] overflow-hidden bg-[#0A1415]">
+          {/* Right 7 Cols: Photorealistic Live Lighting & Fixture Stage */}
+          <div className="lg:col-span-7">
+            <BlurFade delay={0.14}>
+              <div className="rounded-3xl overflow-hidden border border-white/15 bg-[#122324] shadow-2xl">
+                {/* Interactive Lit Room Stage */}
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#081112] select-none">
+                  {/* Base Architectural Room Photograph */}
                   <img
                     src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop"
-                    alt="จำลองการควบคุมแสงและบรรยากาศบ้านอัจฉริยะแบบเรียลไทม์"
+                    alt="จำลองการเปิด-ปิดหลอดไฟและม่านไฟฟ้าภายในบ้านอัจฉริยะ"
                     className="w-full h-full object-cover transition-all duration-500 ease-out"
                     style={{
-                      filter: `brightness(${imageBrightness}) sepia(${warmthSepia}) contrast(1.04)`,
-                    }}
-                  />
-                  {/* Dynamic Lighting Gradient Scrim */}
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-t transition-all duration-500 ${activeScene.overlayClass}`}
-                  />
-                  {/* Dynamic Ambient Ceiling Glow */}
-                  <div
-                    className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[85%] h-48 rounded-full blur-3xl transition-all duration-500"
-                    style={{
-                      backgroundColor: activeScene.ambientGlow,
-                      opacity: Math.max(0.25, brightness / 100),
+                      filter: `brightness(${effectiveExposure}) contrast(1.06) saturate(${
+                        activeScene.id === "guard" ? 0.85 : 1.04
+                      })`,
                     }}
                   />
 
-                  {/* Top-Left Live HUD Pill */}
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0E1D1E]/80 backdrop-blur-md border border-white/15 text-[11px] font-mono text-[#E5E3BC]">
-                      <Sparkles className="w-3 h-3 text-[#D6BE8A]" />
-                      <span>LIVE ROOM · {activeScene.label}</span>
-                    </span>
-                    <span className="px-3 py-1.5 rounded-full bg-[#0E1D1E]/80 backdrop-blur-md border border-white/15 text-[11px] font-mono text-[#FDFCF7]">
-                      {activeScene.kelvin} · {brightness}%
-                    </span>
+                  {/* Subtle Color Temperature Room Wash */}
+                  <div
+                    className="pointer-events-none absolute inset-0 transition-colors duration-500 mix-blend-soft-light"
+                    style={{ backgroundColor: activeScene.roomTint }}
+                  />
+
+                  {/* 1. Motorized Architectural Sheer/Blackout Curtain on Left Glass Facade */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 bottom-0 left-0 z-10 transition-all duration-700 ease-out overflow-hidden"
+                    style={{
+                      width: `${Math.round(curtainClosed * 0.44)}%`,
+                    }}
+                  >
+                    <div
+                      className="w-full h-full border-r border-[#D6BE8A]/35 shadow-2xl"
+                      style={{
+                        background:
+                          "repeating-linear-gradient(90deg, rgba(20,34,35,0.84) 0px, rgba(32,48,49,0.72) 10px, rgba(16,28,29,0.9) 22px)",
+                        backdropFilter: "blur(3px)",
+                      }}
+                    />
                   </div>
 
-                  {/* Bottom Telemetry Chips inside Viewport */}
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 grid grid-cols-3 gap-2">
-                    <div className="rounded-xl bg-[#0E1D1E]/80 backdrop-blur-md border border-white/10 px-3 py-2">
-                      <p className="text-[10px] font-mono uppercase text-[#FDFCF7]/55">CLIMATE</p>
-                      <p className="text-xs sm:text-sm font-semibold text-[#FDFCF7]">{activeScene.temp}</p>
+                  {/* 2. 3 Realistic Pendant Bulb Filaments + Volumetric Light Cones over Kitchen Island */}
+                  {pendantFixtures.map((pos, idx) => (
+                    <div
+                      key={idx}
+                      className="pointer-events-none absolute z-20 -translate-x-1/2"
+                      style={{ left: pos.left, top: pos.top }}
+                    >
+                      {/* Volumetric downward cone */}
+                      <div
+                        className="w-24 sm:w-32 h-36 sm:h-48 -translate-x-1/2 left-1/2 relative transition-all duration-500 mix-blend-screen"
+                        style={{
+                          opacity: pendantOn ? lampOpacity : 0,
+                          background: `radial-gradient(ellipse 50% 80% at 50% 4%, ${activeScene.coneColor} 0%, transparent 78%)`,
+                          clipPath: "polygon(38% 0%, 62% 0%, 100% 100%, 0% 100%)",
+                        }}
+                      />
+                      {/* Glowing bulb filament core */}
+                      <div
+                        className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300"
+                        style={{
+                          width: pendantOn ? "14px" : "6px",
+                          height: pendantOn ? "14px" : "6px",
+                          opacity: pendantOn ? Math.max(0.45, lampOpacity) : 0.15,
+                          backgroundColor: pendantOn ? activeScene.lampColor : "#3a4545",
+                          boxShadow: pendantOn
+                            ? `0 0 12px 4px ${activeScene.lampColor}, 0 0 34px 12px ${activeScene.coneColor}`
+                            : "none",
+                        }}
+                      />
                     </div>
-                    <div className="rounded-xl bg-[#0E1D1E]/80 backdrop-blur-md border border-white/10 px-3 py-2">
-                      <p className="text-[10px] font-mono uppercase text-[#FDFCF7]/55">CURTAIN</p>
-                      <p className="text-xs sm:text-sm font-semibold text-[#FDFCF7]">{activeScene.curtain}</p>
-                    </div>
-                    <div className="rounded-xl bg-[#0E1D1E]/80 backdrop-blur-md border border-white/10 px-3 py-2">
-                      <p className="text-[10px] font-mono uppercase text-[#FDFCF7]/55">SECURITY</p>
-                      <p className="text-xs sm:text-sm font-semibold text-[#D6BE8A]">{activeScene.security}</p>
-                    </div>
+                  ))}
+
+                  {/* 3. Architectural Hidden Wall-Wash / Cove LED along Right Wood Feature Wall */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-[6%] right-[4%] w-[26%] h-[68%] z-20 transition-all duration-500 mix-blend-screen"
+                    style={{
+                      opacity: coveOn ? lampOpacity : 0,
+                      background: `radial-gradient(ellipse 75% 55% at 75% 15%, ${activeScene.coneColor} 0%, transparent 75%)`,
+                    }}
+                  />
+                  {/* Thin Crisp LED Cove Strip Highlight */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-[12%] right-[6%] w-[22%] h-[3px] rotate-[16deg] rounded-full z-20 transition-all duration-500"
+                    style={{
+                      opacity: coveOn ? lampOpacity : 0,
+                      backgroundColor: activeScene.lampColor,
+                      boxShadow: coveOn
+                        ? `0 0 14px 4px ${activeScene.lampColor}`
+                        : "none",
+                    }}
+                  />
+
+                  {/* Clickable Interactive Fixture Hotspot Buttons right on the Room! */}
+                  <button
+                    type="button"
+                    onClick={() => setPendantOn((v) => !v)}
+                    title="คลิกเพื่อเปิด/ปิดโคมไฟห้อยเพดาน"
+                    className={`absolute z-30 left-[67.8%] top-[33%] -translate-x-1/2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md border transition-all cursor-pointer ${
+                      pendantOn
+                        ? "bg-[#D6BE8A]/90 text-[#162A2B] border-[#FFF5DC] shadow-lg"
+                        : "bg-[#0D1A1B]/80 text-[#FDFCF7]/80 border-white/25 hover:border-[#D6BE8A]"
+                    }`}
+                  >
+                    <Lightbulb className="w-3 h-3" />
+                    <span className="hidden sm:inline">ไฟโคมห้อย</span>
+                    <span>{pendantOn ? "ON" : "OFF"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setCoveOn((v) => !v)}
+                    title="คลิกเพื่อเปิด/ปิดไฟซ่อนผนังไม้"
+                    className={`absolute z-30 right-[6%] top-[44%] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md border transition-all cursor-pointer ${
+                      coveOn
+                        ? "bg-[#D6BE8A]/90 text-[#162A2B] border-[#FFF5DC] shadow-lg"
+                        : "bg-[#0D1A1B]/80 text-[#FDFCF7]/80 border-white/25 hover:border-[#D6BE8A]"
+                    }`}
+                  >
+                    <Sparkles className="w-3 h-3" />
+                    <span className="hidden sm:inline">ไฟหลืบผนัง</span>
+                    <span>{coveOn ? "ON" : "OFF"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setCurtainClosed((c) => (c > 50 ? 8 : 85))}
+                    title="คลิกเพื่อเปิด/ปิดม่านไฟฟ้า"
+                    className="absolute z-30 left-[4%] bottom-[16%] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0D1A1B]/85 text-[#E5E3BC] border border-white/20 hover:border-[#D6BE8A] text-[10px] font-semibold backdrop-blur-md transition-all cursor-pointer"
+                  >
+                    <Blinds className="w-3 h-3 text-[#D6BE8A]" />
+                    <span>ม่าน {curtainClosed > 50 ? "ปิด" : "เปิด"}</span>
+                  </button>
+
+                  {/* Top HUD Overlay */}
+                  <div className="absolute top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D1A1B]/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#E5E3BC]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D6BE8A] animate-pulse" />
+                      <span>LIVE · {activeScene.label}</span>
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-[#0D1A1B]/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#FDFCF7]">
+                      {activeScene.kelvin} · {brightness}% · {activeScene.temp}
+                    </span>
                   </div>
                 </div>
 
-                {/* Tactile Scene & Dimmer Console (Nothing Playground inspired) */}
+                {/* Bottom Precision Scene & Dimmer Deck */}
                 <div className="p-4 sm:p-5 bg-[#122324] border-t border-white/10">
-                  <div className="flex items-center justify-between gap-3 mb-3">
-                    <span className="text-[11px] font-semibold text-[#E5E3BC]">
-                      ลองกดเปลี่ยนบรรยากาศห้อง: {activeScene.thaiLabel}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span className="text-xs font-semibold text-[#E5E3BC]">
+                      คลิกที่หลอดไฟบนภาพ หรือเลือกโหมดบรรยากาศ: {activeScene.thaiLabel}
                     </span>
-                    <span className="text-[11px] font-mono text-[#FDFCF7]/60">
+                    <span className="text-[11px] font-mono text-[#D6BE8A]">
                       DIMMER {brightness}%
                     </span>
                   </div>
 
-                  {/* 4 Tactile Scene Buttons */}
+                  {/* 4 Scene Presets */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
                     {scenes.map((scene) => {
                       const Icon = scene.icon;
@@ -308,16 +428,16 @@ export function HeroSection() {
                     })}
                   </div>
 
-                  {/* Tactile Dimmer Slider */}
+                  {/* Precision Dimmer Slider */}
                   <div className="flex items-center gap-3">
-                    <Sun className="w-3.5 h-3.5 text-[#FDFCF7]/50 shrink-0" />
+                    <Sun className="w-3.5 h-3.5 text-[#FDFCF7]/45 shrink-0" />
                     <input
                       type="range"
-                      min={15}
+                      min={10}
                       max={100}
                       value={brightness}
                       onChange={(e) => setBrightness(Number(e.target.value))}
-                      aria-label="ปรับระดับความสว่างห้องจำลอง"
+                      aria-label="ปรับความสว่างหลอดไฟในห้องจำลอง"
                       className="w-full h-1.5 rounded-full appearance-none bg-white/15 accent-[#D6BE8A] cursor-pointer"
                     />
                     <Sun className="w-4 h-4 text-[#D6BE8A] shrink-0" />
@@ -328,8 +448,8 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Partner Standards Marquee */}
-        <div className="mt-12 pt-8 border-t border-white/10">
+        {/* Certified Ecosystem Marquee */}
+        <div className="mt-12 pt-7 border-t border-white/10">
           <div className="flex items-center justify-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#E5E3BC]/75 mb-4">
             <ShieldCheck className="w-3.5 h-3.5 text-[#D6BE8A]" />
             <span>CERTIFIED ARCHITECTURAL ECOSYSTEMS</span>
@@ -345,8 +465,8 @@ export function HeroSection() {
                 </div>
               ))}
             </Marquee>
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#0E1D1E] to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#0E1D1E] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#0D1A1B] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#0D1A1B] to-transparent" />
           </div>
         </div>
       </div>
