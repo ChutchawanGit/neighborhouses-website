@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <circle cx="32" cy="32" r="32" fill="#162A2B"/>
-  <circle cx="32" cy="32" r="24" fill="#E5E3BC"/>
-  <text x="32" y="38.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="18" letter-spacing="-0.5" fill="#162A2B">NH</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 76" fill="none">
+  <rect width="76" height="76" rx="16" fill="#162A2B"/>
+  <g transform="translate(1, 10)">
+    <path d="M6 23L22 8L35 19" stroke="#D6BE8A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M11 22V48H16V30L31 48H35V22H30V39L15 22H11Z" stroke="#D6BE8A" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M32 23L49 8L67 23" stroke="#D6BE8A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M39 22V48H44V37H58V48H63V22H58V32H44V22H39Z" stroke="#D6BE8A" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
 </svg>
