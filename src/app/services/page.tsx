@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Volume2 } from "lucide-react";
 import Image from 'next/image';
 
 export const metadata = {
@@ -54,22 +54,14 @@ const services = [
     title: "ระบบเซ็นเซอร์และอัตโนมัติ",
     description: "เซ็นเซอร์ตรวจจับความเคลื่อนไหว แสงสว่าง อุณหภูมิ ควบคุมการทำงานของอุปกรณ์ต่างๆ โดยอัตโนมัติ เพิ่มความสะดวกสบายและประหยัดพลังงาน",
     href: "/services/automation",
-    image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?q=80&w=2670&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop",
   },
   {
-    icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-10 w-10">
-        <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-        <line x1="6" y1="1" x2="6" y2="4"></line>
-        <line x1="10" y1="1" x2="10" y2="4"></line>
-        <line x1="14" y1="1" x2="14" y2="4"></line>
-      </svg>
-    ),
+    icon: <Volume2 className="h-10 w-10 text-[#162A2B]" />,
     title: "ระบบควบคุมเสียง",
     description: "เชื่อมต่อระบบเสียงทั่วทั้งบ้าน ควบคุมง่ายผ่านแอพ หรือระบบสั่งงานด้วยเสียง รองรับการเล่นเพลงแยกตามห้องหรือทั่วทั้งบ้าน",
     href: "/services/audio",
-    image: "https://images.unsplash.com/photo-1516280906200-1d059b5ce1eb?q=80&w=2670&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1545127398-14699f92334b?q=80&w=1600&auto=format&fit=crop",
   },
   {
     icon: (

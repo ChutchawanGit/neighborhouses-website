@@ -64,7 +64,7 @@ const products = [
       "ติดตั้งง่าย ไม่ต้องเดินสายไฟใหม่",
       "แบตเตอรี่ใช้งานได้นาน",
     ],
-    image: "https://images.unsplash.com/photo-1584644207904-a03a08f463a8?q=80&w=2670&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=1600&auto=format&fit=crop",
     category: "security",
   },
   {

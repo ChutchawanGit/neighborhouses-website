@@ -171,14 +171,14 @@ export default function SmartLightingPage() {
                 />
               </div>
               <Image
-                src="https://images.unsplash.com/photo-1532006369555-90160a3b2013?q=80&w=2574&auto=format&fit=crop"
+                src="https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=1600&auto=format&fit=crop"
                 alt="ตั้งเวลาอัตโนมัติ"
                 width={2574}
                 height={1920}
                 className="w-full h-full object-cover"
               />
               <Image
-                src="https://images.unsplash.com/photo-1596555224999-7f579ba07b1d?q=80&w=2508&auto=format&fit=crop"
+                src="https://images.unsplash.com/photo-1582139329536-e7284fece509?q=80&w=1600&auto=format&fit=crop"
                 alt="สั่งงานด้วยเสียง"
                 width={2508}
                 height={1880}

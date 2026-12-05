@@ -46,7 +46,7 @@ const projects = [
     images: [
       "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?q=80&w=2674&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?q=80&w=2670&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1517541866997-883c57d3686f?q=80&w=2562&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop",
     ],
     featured: false,
   },
