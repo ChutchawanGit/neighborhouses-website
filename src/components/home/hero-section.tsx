@@ -5,8 +5,10 @@ import Link from "next/link";
 import {
   ArrowRight,
   Blinds,
+  LampFloor,
   Lightbulb,
   Moon,
+  Move3d,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -18,22 +20,20 @@ import { BlurFade } from "@/components/magicui/blur-fade";
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
 import { NumberTicker } from "@/components/magicui/number-ticker";
 import { Marquee } from "@/components/magicui/marquee";
+import { SmartRoom3D } from "@/components/home/smart-room-3d";
 
 interface ScenePreset {
   id: string;
   label: string;
   thaiLabel: string;
   icon: React.ElementType;
-  kelvin: string;
-  defaultBrightness: number;
+  kelvin: number;
+  brightness: number;
   pendantOn: boolean;
   coveOn: boolean;
-  curtainClosedPct: number; // 0 = open, 100 = fully closed
+  floorLampOn: boolean;
+  curtainClosed: boolean;
   temp: string;
-  security: string;
-  lampColor: string;
-  coneColor: string;
-  roomTint: string;
 }
 
 const scenes: ScenePreset[] = [
@@ -42,72 +42,53 @@ const scenes: ScenePreset[] = [
     label: "MORNING",
     thaiLabel: "แสงเช้าธรรมชาติ",
     icon: Sun,
-    kelvin: "5000K",
-    defaultBrightness: 95,
+    kelvin: 5000,
+    brightness: 95,
     pendantOn: true,
     coveOn: false,
-    curtainClosedPct: 8,
+    floorLampOn: false,
+    curtainClosed: false,
     temp: "25°C",
-    security: "Disarmed",
-    lampColor: "#FFFDF5",
-    coneColor: "rgba(255, 252, 240, 0.42)",
-    roomTint: "rgba(255, 250, 235, 0.06)",
   },
   {
     id: "focus",
     label: "FOCUS",
     thaiLabel: "แสงทำงานคมชัด",
     icon: Zap,
-    kelvin: "4000K",
-    defaultBrightness: 84,
+    kelvin: 4000,
+    brightness: 88,
     pendantOn: true,
     coveOn: true,
-    curtainClosedPct: 35,
+    floorLampOn: true,
+    curtainClosed: false,
     temp: "24°C",
-    security: "Perimeter",
-    lampColor: "#FFF7E0",
-    coneColor: "rgba(255, 244, 214, 0.45)",
-    roomTint: "rgba(229, 227, 188, 0.08)",
   },
   {
     id: "lounge",
     label: "LOUNGE",
     thaiLabel: "อบอุ่นยามเย็น",
     icon: Sunset,
-    kelvin: "2700K",
-    defaultBrightness: 64,
+    kelvin: 2700,
+    brightness: 72,
     pendantOn: true,
     coveOn: true,
-    curtainClosedPct: 72,
+    floorLampOn: true,
+    curtainClosed: true,
     temp: "23°C",
-    security: "Perimeter",
-    lampColor: "#FFD98A",
-    coneColor: "rgba(255, 198, 102, 0.52)",
-    roomTint: "rgba(255, 178, 72, 0.14)",
   },
   {
     id: "guard",
     label: "NIGHT GUARD",
     thaiLabel: "โหมดค่ำคืน & คุ้มกัน",
     icon: Moon,
-    kelvin: "2200K",
-    defaultBrightness: 28,
+    kelvin: 2200,
+    brightness: 35,
     pendantOn: false,
     coveOn: true,
-    curtainClosedPct: 96,
+    floorLampOn: false,
+    curtainClosed: true,
     temp: "24°C",
-    security: "Armed 24/7",
-    lampColor: "#FFB45C",
-    coneColor: "rgba(255, 152, 62, 0.4)",
-    roomTint: "rgba(10, 22, 24, 0.42)",
   },
-];
-
-// Exact coordinates matching the 3 hanging pendant fixtures in the room photo
-const pendantFixtures = [
-  { left: "63.8%", top: "45.6%" },
-  { left: "67.8%", top: "45.6%" },
-  { left: "71.8%", top: "45.6%" },
 ];
 
 const partners = [
@@ -123,34 +104,28 @@ const partners = [
 
 export function HeroSection() {
   const [activeSceneId, setActiveSceneId] = useState<string>("lounge");
-  const [brightness, setBrightness] = useState<number>(64);
+  const [brightness, setBrightness] = useState<number>(72);
+  const [kelvin, setKelvin] = useState<number>(2700);
   const [pendantOn, setPendantOn] = useState<boolean>(true);
   const [coveOn, setCoveOn] = useState<boolean>(true);
-  const [curtainClosed, setCurtainClosed] = useState<number>(72);
+  const [floorLampOn, setFloorLampOn] = useState<boolean>(true);
+  const [curtainClosed, setCurtainClosed] = useState<boolean>(true);
 
   const activeScene = scenes.find((s) => s.id === activeSceneId) ?? scenes[2];
 
   const handleSceneChange = (scene: ScenePreset) => {
     setActiveSceneId(scene.id);
-    setBrightness(scene.defaultBrightness);
+    setBrightness(scene.brightness);
+    setKelvin(scene.kelvin);
     setPendantOn(scene.pendantOn);
     setCoveOn(scene.coveOn);
-    setCurtainClosed(scene.curtainClosedPct);
+    setFloorLampOn(scene.floorLampOn);
+    setCurtainClosed(scene.curtainClosed);
   };
 
-  // Realistic lighting physics: room base exposure reacts to curtain openness + active lamps
-  const daylightContribution = ((100 - curtainClosed) / 100) * 0.42;
-  const lampContribution =
-    ((pendantOn ? 0.34 : 0) + (coveOn ? 0.22 : 0)) * (brightness / 100);
-  const effectiveExposure = Math.min(
-    1.12,
-    Math.max(0.32, 0.34 + daylightContribution + lampContribution)
-  );
-  const lampOpacity = Math.max(0.15, brightness / 100);
-
   return (
-    <section className="relative overflow-hidden bg-[#0D1A1B] text-[#FDFCF7] pt-8 pb-12 md:pt-14 md:pb-16">
-      {/* Architectural blueprint grid lines */}
+    <section className="relative overflow-hidden bg-[#0C191A] text-[#FDFCF7] pt-8 pb-12 md:pt-14 md:pb-16">
+      {/* Architectural blueprint grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
@@ -176,7 +151,7 @@ export function HeroSection() {
           </div>
         </BlurFade>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
           {/* Left 5 Cols: Editorial Headline & Metrics */}
           <div className="lg:col-span-5">
             <BlurFade delay={0.08}>
@@ -245,168 +220,103 @@ export function HeroSection() {
             </BlurFade>
           </div>
 
-          {/* Right 7 Cols: Photorealistic Live Lighting & Fixture Stage */}
+          {/* Right 7 Cols: REAL Interactive Three.js 3D Isometric Smart Room */}
           <div className="lg:col-span-7">
             <BlurFade delay={0.14}>
               <div className="rounded-3xl overflow-hidden border border-white/15 bg-[#122324] shadow-2xl">
-                {/* Interactive Lit Room Stage */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#081112] select-none">
-                  {/* Base Architectural Room Photograph */}
-                  <img
-                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop"
-                    alt="จำลองการเปิด-ปิดหลอดไฟและม่านไฟฟ้าภายในบ้านอัจฉริยะ"
-                    className="w-full h-full object-cover transition-all duration-500 ease-out"
-                    style={{
-                      filter: `brightness(${effectiveExposure}) contrast(1.06) saturate(${
-                        activeScene.id === "guard" ? 0.85 : 1.04
-                      })`,
-                    }}
+                {/* 3D WebGL Room Canvas Stage */}
+                <div className="relative h-[340px] sm:h-[420px] lg:h-[440px] bg-[#0C191A]">
+                  <SmartRoom3D
+                    brightness={brightness}
+                    kelvin={kelvin}
+                    pendantOn={pendantOn}
+                    coveOn={coveOn}
+                    floorLampOn={floorLampOn}
+                    curtainClosed={curtainClosed}
+                    isNightGuard={activeSceneId === "guard"}
                   />
-
-                  {/* Subtle Color Temperature Room Wash */}
-                  <div
-                    className="pointer-events-none absolute inset-0 transition-colors duration-500 mix-blend-soft-light"
-                    style={{ backgroundColor: activeScene.roomTint }}
-                  />
-
-                  {/* 1. Motorized Architectural Sheer/Blackout Curtain on Left Glass Facade */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-0 bottom-0 left-0 z-10 transition-all duration-700 ease-out overflow-hidden"
-                    style={{
-                      width: `${Math.round(curtainClosed * 0.44)}%`,
-                    }}
-                  >
-                    <div
-                      className="w-full h-full border-r border-[#D6BE8A]/35 shadow-2xl"
-                      style={{
-                        background:
-                          "repeating-linear-gradient(90deg, rgba(20,34,35,0.84) 0px, rgba(32,48,49,0.72) 10px, rgba(16,28,29,0.9) 22px)",
-                        backdropFilter: "blur(3px)",
-                      }}
-                    />
-                  </div>
-
-                  {/* 2. 3 Realistic Pendant Bulb Filaments + Volumetric Light Cones over Kitchen Island */}
-                  {pendantFixtures.map((pos, idx) => (
-                    <div
-                      key={idx}
-                      className="pointer-events-none absolute z-20 -translate-x-1/2"
-                      style={{ left: pos.left, top: pos.top }}
-                    >
-                      {/* Volumetric downward cone */}
-                      <div
-                        className="w-24 sm:w-32 h-36 sm:h-48 -translate-x-1/2 left-1/2 relative transition-all duration-500 mix-blend-screen"
-                        style={{
-                          opacity: pendantOn ? lampOpacity : 0,
-                          background: `radial-gradient(ellipse 50% 80% at 50% 4%, ${activeScene.coneColor} 0%, transparent 78%)`,
-                          clipPath: "polygon(38% 0%, 62% 0%, 100% 100%, 0% 100%)",
-                        }}
-                      />
-                      {/* Glowing bulb filament core */}
-                      <div
-                        className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300"
-                        style={{
-                          width: pendantOn ? "14px" : "6px",
-                          height: pendantOn ? "14px" : "6px",
-                          opacity: pendantOn ? Math.max(0.45, lampOpacity) : 0.15,
-                          backgroundColor: pendantOn ? activeScene.lampColor : "#3a4545",
-                          boxShadow: pendantOn
-                            ? `0 0 12px 4px ${activeScene.lampColor}, 0 0 34px 12px ${activeScene.coneColor}`
-                            : "none",
-                        }}
-                      />
-                    </div>
-                  ))}
-
-                  {/* 3. Architectural Hidden Wall-Wash / Cove LED along Right Wood Feature Wall */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-[6%] right-[4%] w-[26%] h-[68%] z-20 transition-all duration-500 mix-blend-screen"
-                    style={{
-                      opacity: coveOn ? lampOpacity : 0,
-                      background: `radial-gradient(ellipse 75% 55% at 75% 15%, ${activeScene.coneColor} 0%, transparent 75%)`,
-                    }}
-                  />
-                  {/* Thin Crisp LED Cove Strip Highlight */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-[12%] right-[6%] w-[22%] h-[3px] rotate-[16deg] rounded-full z-20 transition-all duration-500"
-                    style={{
-                      opacity: coveOn ? lampOpacity : 0,
-                      backgroundColor: activeScene.lampColor,
-                      boxShadow: coveOn
-                        ? `0 0 14px 4px ${activeScene.lampColor}`
-                        : "none",
-                    }}
-                  />
-
-                  {/* Clickable Interactive Fixture Hotspot Buttons right on the Room! */}
-                  <button
-                    type="button"
-                    onClick={() => setPendantOn((v) => !v)}
-                    title="คลิกเพื่อเปิด/ปิดโคมไฟห้อยเพดาน"
-                    className={`absolute z-30 left-[67.8%] top-[33%] -translate-x-1/2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md border transition-all cursor-pointer ${
-                      pendantOn
-                        ? "bg-[#D6BE8A]/90 text-[#162A2B] border-[#FFF5DC] shadow-lg"
-                        : "bg-[#0D1A1B]/80 text-[#FDFCF7]/80 border-white/25 hover:border-[#D6BE8A]"
-                    }`}
-                  >
-                    <Lightbulb className="w-3 h-3" />
-                    <span className="hidden sm:inline">ไฟโคมห้อย</span>
-                    <span>{pendantOn ? "ON" : "OFF"}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setCoveOn((v) => !v)}
-                    title="คลิกเพื่อเปิด/ปิดไฟซ่อนผนังไม้"
-                    className={`absolute z-30 right-[6%] top-[44%] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold backdrop-blur-md border transition-all cursor-pointer ${
-                      coveOn
-                        ? "bg-[#D6BE8A]/90 text-[#162A2B] border-[#FFF5DC] shadow-lg"
-                        : "bg-[#0D1A1B]/80 text-[#FDFCF7]/80 border-white/25 hover:border-[#D6BE8A]"
-                    }`}
-                  >
-                    <Sparkles className="w-3 h-3" />
-                    <span className="hidden sm:inline">ไฟหลืบผนัง</span>
-                    <span>{coveOn ? "ON" : "OFF"}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setCurtainClosed((c) => (c > 50 ? 8 : 85))}
-                    title="คลิกเพื่อเปิด/ปิดม่านไฟฟ้า"
-                    className="absolute z-30 left-[4%] bottom-[16%] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0D1A1B]/85 text-[#E5E3BC] border border-white/20 hover:border-[#D6BE8A] text-[10px] font-semibold backdrop-blur-md transition-all cursor-pointer"
-                  >
-                    <Blinds className="w-3 h-3 text-[#D6BE8A]" />
-                    <span>ม่าน {curtainClosed > 50 ? "ปิด" : "เปิด"}</span>
-                  </button>
 
                   {/* Top HUD Overlay */}
-                  <div className="absolute top-3 left-3 right-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D1A1B]/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#E5E3BC]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D6BE8A] animate-pulse" />
-                      <span>LIVE · {activeScene.label}</span>
+                  <div className="pointer-events-none absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0C191A]/85 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#E5E3BC]">
+                      <Move3d className="w-3.5 h-3.5 text-[#D6BE8A]" />
+                      <span>DRAG TO ROTATE 3D ROOM</span>
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-[#0D1A1B]/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#FDFCF7]">
-                      {activeScene.kelvin} · {brightness}% · {activeScene.temp}
+                    <span className="px-3 py-1 rounded-full bg-[#0C191A]/85 backdrop-blur-md border border-white/15 text-[10px] font-mono text-[#FDFCF7]">
+                      {kelvin}K · {brightness}% · {activeScene.temp}
                     </span>
+                  </div>
+
+                  {/* Bottom-Right Individual 3D Fixture Switches */}
+                  <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-center sm:justify-between gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setPendantOn((v) => !v)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold backdrop-blur-md border transition-all cursor-pointer ${
+                          pendantOn
+                            ? "bg-[#D6BE8A] text-[#162A2B] border-[#FFF5DC]"
+                            : "bg-[#0C191A]/85 text-[#FDFCF7]/80 border-white/20 hover:border-[#D6BE8A]"
+                        }`}
+                      >
+                        <Lightbulb className="w-3.5 h-3.5" />
+                        <span>โคมห้อย {pendantOn ? "ON" : "OFF"}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setCoveOn((v) => !v)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold backdrop-blur-md border transition-all cursor-pointer ${
+                          coveOn
+                            ? "bg-[#D6BE8A] text-[#162A2B] border-[#FFF5DC]"
+                            : "bg-[#0C191A]/85 text-[#FDFCF7]/80 border-white/20 hover:border-[#D6BE8A]"
+                        }`}
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>ไฟหลืบฝ้า {coveOn ? "ON" : "OFF"}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setFloorLampOn((v) => !v)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold backdrop-blur-md border transition-all cursor-pointer ${
+                          floorLampOn
+                            ? "bg-[#D6BE8A] text-[#162A2B] border-[#FFF5DC]"
+                            : "bg-[#0C191A]/85 text-[#FDFCF7]/80 border-white/20 hover:border-[#D6BE8A]"
+                        }`}
+                      >
+                        <LampFloor className="w-3.5 h-3.5" />
+                        <span>โคมตั้งพื้น {floorLampOn ? "ON" : "OFF"}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setCurtainClosed((v) => !v)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold backdrop-blur-md border transition-all cursor-pointer ${
+                          curtainClosed
+                            ? "bg-[#E5E3BC] text-[#162A2B] border-[#E5E3BC]"
+                            : "bg-[#0C191A]/85 text-[#FDFCF7]/80 border-white/20 hover:border-[#D6BE8A]"
+                        }`}
+                      >
+                        <Blinds className="w-3.5 h-3.5" />
+                        <span>ม่าน {curtainClosed ? "ปิด" : "เปิด"}</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
 
-                {/* Bottom Precision Scene & Dimmer Deck */}
+                {/* Scene Presets + Real Dimmer Deck */}
                 <div className="p-4 sm:p-5 bg-[#122324] border-t border-white/10">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="text-xs font-semibold text-[#E5E3BC]">
-                      คลิกที่หลอดไฟบนภาพ หรือเลือกโหมดบรรยากาศ: {activeScene.thaiLabel}
+                      ลองลากหมุนห้อง 3D หรือเลือกโหมดบรรยากาศ: {activeScene.thaiLabel}
                     </span>
                     <span className="text-[11px] font-mono text-[#D6BE8A]">
                       DIMMER {brightness}%
                     </span>
                   </div>
 
-                  {/* 4 Scene Presets */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3.5">
                     {scenes.map((scene) => {
                       const Icon = scene.icon;
                       const isSelected = scene.id === activeScene.id;
@@ -428,7 +338,6 @@ export function HeroSection() {
                     })}
                   </div>
 
-                  {/* Precision Dimmer Slider */}
                   <div className="flex items-center gap-3">
                     <Sun className="w-3.5 h-3.5 text-[#FDFCF7]/45 shrink-0" />
                     <input
@@ -437,7 +346,7 @@ export function HeroSection() {
                       max={100}
                       value={brightness}
                       onChange={(e) => setBrightness(Number(e.target.value))}
-                      aria-label="ปรับความสว่างหลอดไฟในห้องจำลอง"
+                      aria-label="ปรับความสว่างหลอดไฟ 3D"
                       className="w-full h-1.5 rounded-full appearance-none bg-white/15 accent-[#D6BE8A] cursor-pointer"
                     />
                     <Sun className="w-4 h-4 text-[#D6BE8A] shrink-0" />
@@ -465,8 +374,8 @@ export function HeroSection() {
                 </div>
               ))}
             </Marquee>
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#0D1A1B] to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#0D1A1B] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#0C191A] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#0C191A] to-transparent" />
           </div>
         </div>
       </div>

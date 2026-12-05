@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
   ArrowUpRight,
   Cpu,
   Lightbulb,
@@ -18,127 +17,104 @@ interface SystemModule {
   num: string;
   code: string;
   title: string;
-  tagline: string;
   description: string;
   href: string;
   icon: React.ElementType;
   image: string;
-  metricLabel: string;
-  metricValue: string;
-  specs: string[];
+  metric: string;
 }
 
 const modules: SystemModule[] = [
   {
     num: "01",
-    code: "CIRCADIAN LIGHTING",
+    code: "LIGHTING",
     title: "ระบบแสงสว่างอัจฉริยะ",
-    tagline: "แสงที่ปรับเปลี่ยนตามเวลาและอารมณ์ของพื้นที่",
     description:
-      "ควบคุมระดับความสว่างและอุณหภูมิสีตั้งแต่ 2200K ถึง 5000K อัตโนมัติ ผสานสวิตช์ผนังดีไซน์สถาปัตยกรรมที่กดใช้งานง่ายสำหรับทุกคนในบ้าน",
+      "ปรับอุณหภูมิสี 2200K–5000K และระดับความสว่างตามช่วงเวลาของวันอย่างแนบเนียน",
     href: "/services/lighting",
     icon: Lightbulb,
     image:
       "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?q=80&w=1600&auto=format&fit=crop",
-    metricLabel: "COLOR SPECTRUM",
-    metricValue: "2200K — 5000K",
-    specs: ["DALI / KNX Dimming", "Circadian Schedule", "Architectural Keypad"],
+    metric: "2200K – 5000K",
   },
   {
     num: "02",
-    code: "AI SURVEILLANCE",
-    title: "กล้องวงจรปิด AI CCTV 4K",
-    tagline: "แยกแยะบุคคลและยานพาหนะ บันทึกในบ้าน 100%",
+    code: "AI CCTV 4K",
+    title: "กล้องวงจรปิด 4K AI",
     description:
-      "กล้องความละเอียด 4K HDR พร้อมระบบประมวลผล AI แจ้งเตือนเฉพาะเหตุการณ์สำคัญ บันทึกวิดีโอลงเครื่อง NVR ภายในบ้านเพื่อความเป็นส่วนตัวสูงสุด",
+      "ตรวจจับบุคคลและยานพาหนะ บันทึกลงเครื่อง NVR ภายในบ้านเพื่อความเป็นส่วนตัว 100%",
     href: "/services/cctv",
     icon: Video,
     image:
       "https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=1600&auto=format&fit=crop",
-    metricLabel: "STORAGE PRIVACY",
-    metricValue: "100% LOCAL NVR",
-    specs: ["4K Color Night Vision", "Person & Vehicle AI", "Zero Cloud Fee"],
+    metric: "100% LOCAL NVR",
   },
   {
     num: "03",
-    code: "BIOMETRIC SECURITY",
-    title: "ระบบความปลอดภัยรอบบ้าน",
-    tagline: "Digital Door Lock 3D และเซ็นเซอร์รอบตัวบ้าน",
+    code: "SECURITY",
+    title: "ความปลอดภัยรอบบ้าน",
     description:
-      "ปลดล็อกประตูด้วยการสแกนใบหน้า 3D และลายนิ้วมือ เชื่อมต่อเซ็นเซอร์ประตู-หน้าต่างเข้ากับระบบไฟและแจ้งเตือนฉุกเฉินทันที",
+      "Digital Door Lock สแกนใบหน้า 3D และเซ็นเซอร์รอบตัวบ้านแจ้งเตือนฉุกเฉินทันที",
     href: "/services/security",
     icon: Shield,
     image:
       "https://images.unsplash.com/photo-1582139329536-e7284fece509?q=80&w=1600&auto=format&fit=crop",
-    metricLabel: "RESPONSE TIME",
-    metricValue: "< 0.3 SEC ACCESS",
-    specs: ["3D Face Recognition", "Door/Window Sensors", "Perimeter Alarm"],
+    metric: "< 0.3s ACCESS",
   },
   {
     num: "04",
-    code: "HOME AUTOMATION",
+    code: "AUTOMATION",
     title: "ระบบบ้านอัตโนมัติ",
-    tagline: "สั่งงานม่าน แอร์ และไฟทั้งหลังในสัมผัสเดียว",
     description:
-      "สร้าง Scene เฉพาะสำหรับบ้านคุณ เช่น Good Morning, Cinema Mode หรือ Leave Home ให้ทุกอุปกรณ์ทำงานประสานกันอย่างเงียบเชียบและแม่นยำ",
+      "รวมม่าน แอร์ และแสงสว่างทั้งหลังเป็น One-Touch Scene ทำงานประสานกันในสัมผัสเดียว",
     href: "/services/automation",
     icon: Cpu,
     image:
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop",
-    metricLabel: "CORE PROTOCOL",
-    metricValue: "KNX · MATTER",
-    specs: ["One-Touch Scenes", "Local Hub Core", "Apple HomeKit Ready"],
+    metric: "KNX · MATTER",
   },
   {
     num: "05",
-    code: "MULTI-ROOM ACOUSTICS",
-    title: "ระบบเสียง Multi-Room Audio",
-    tagline: "เสียง Hi-Res ฝังฝ้าเพดานกลมกลืนไร้สายรกตา",
+    code: "ACOUSTICS",
+    title: "ระบบเสียง Multi-Room",
     description:
-      "ออกแบบตำแหน่งลำโพงฝังฝ้าตามหลักอะคูสติก สตรีมเพลงแยกอิสระแต่ละห้องหรือเปิดเชื่อมกันทั้งบ้านผ่าน AirPlay 2 และแอปเดียว",
+      "ซ่อนลำโพง Hi-Res ฝังฝ้าเพดานอย่างกลมกลืน สตรีมเพลงแยกโซนหรือพร้อมกันทั้งบ้าน",
     href: "/services/audio",
     icon: Music,
     image:
       "https://images.unsplash.com/photo-1545127398-14699f92334b?q=80&w=1600&auto=format&fit=crop",
-    metricLabel: "AUDIO QUALITY",
-    metricValue: "24-BIT HI-RES",
-    specs: ["In-Ceiling Speakers", "Multi-Zone Sync", "AirPlay 2 & Spotify"],
+    metric: "24-BIT HI-RES",
   },
   {
     num: "06",
-    code: "CLIMATE & ENERGY",
-    title: "ระบบแอร์และจัดการพลังงาน",
-    tagline: "อากาศบริสุทธิ์พร้อมควบคุมค่าไฟอย่างชาญฉลาด",
+    code: "CLIMATE",
+    title: "แอร์และจัดการพลังงาน",
     description:
-      "เชื่อมต่อเครื่องปรับอากาศและระบบเติมอากาศ ERV กรองฝุ่น PM2.5 อัตโนมัติ พร้อมระบบมอนิเตอร์การใช้ไฟทั้งหลังแบบเรียลไทม์",
+      "คุมเครื่องปรับอากาศ ระบบเติมอากาศ ERV กรองฝุ่น PM2.5 และมอนิเตอร์ค่าไฟแบบเรียลไทม์",
     href: "/services/appliances",
     icon: Sliders,
     image:
       "https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=1600&auto=format&fit=crop",
-    metricLabel: "ENERGY SAVING",
-    metricValue: "UP TO 28% / YR",
-    specs: ["VRV / Split AC Control", "PM2.5 ERV Automation", "Live Energy Meter"],
+    metric: "SAVE UP TO 28%",
   },
 ];
 
 export function FrameworkGridSection() {
   const [activeIdx, setActiveIdx] = useState(0);
-  const active = modules[activeIdx];
-  const ActiveIcon = active.icon;
 
   return (
-    <section className="bg-[#0D1A1B] text-[#FDFCF7] py-20 md:py-28">
+    <section className="bg-[#0C191A] text-[#FDFCF7] py-20 md:py-28">
       <div className="container">
         <BlurFade>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#D6BE8A] mb-3">
-                02 // INTEGRATED ENGINEERING MODULES
+                02 // ARCHITECTURAL SYSTEM GALLERY
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold leading-[1.28] text-balance">
                 6 โมดูลวิศวกรรมที่ออกแบบให้ทำงานร่วมกัน
                 <span className="block mt-1.5 font-medium text-[#E5E3BC]">
-                  ผสานเทคโนโลยีและสถาปัตยกรรมเป็นหนึ่งเดียว
+                  วางเมาส์หรือแตะเพื่อขยายดูแต่ละระบบ
                 </span>
               </h2>
             </div>
@@ -146,143 +122,147 @@ export function FrameworkGridSection() {
               href="/services"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#D6BE8A] hover:underline shrink-0"
             >
-              <span>ดูรายละเอียดระบบทั้งหมด</span>
+              <span>ดูบริการทั้งหมด</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
         </BlurFade>
 
-        {/* Master-Detail Architectural Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Left 5 Cols: Interactive 6-Module Index Selector */}
-          <div className="lg:col-span-5 flex flex-col gap-2.5">
-            {modules.map((mod, idx) => {
-              const Icon = mod.icon;
-              const isSelected = idx === activeIdx;
-              return (
-                <button
-                  key={mod.code}
-                  type="button"
-                  onClick={() => setActiveIdx(idx)}
-                  onMouseEnter={() => setActiveIdx(idx)}
-                  className={`group w-full text-left rounded-2xl p-4 sm:p-5 border transition-all duration-300 cursor-pointer flex items-center justify-between gap-4 ${
-                    isSelected
-                      ? "bg-[#162A2B] border-[#D6BE8A] shadow-lg"
-                      : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06] hover:border-white/25"
+        {/* DESKTOP: Interactive Expanding Horizontal Architectural Gallery (Awwwards Style) */}
+        <div className="hidden lg:flex gap-3 h-[490px] w-full">
+          {modules.map((mod, idx) => {
+            const Icon = mod.icon;
+            const isActive = idx === activeIdx;
+            return (
+              <div
+                key={mod.code}
+                onMouseEnter={() => setActiveIdx(idx)}
+                onClick={() => setActiveIdx(idx)}
+                className={`relative rounded-3xl overflow-hidden border transition-all duration-700 ease-out cursor-pointer ${
+                  isActive
+                    ? "flex-[3.4] border-[#D6BE8A]/80 shadow-2xl"
+                    : "flex-[0.68] border-white/15 hover:border-white/35"
+                }`}
+              >
+                {/* Full-Bleed Architectural Image */}
+                <img
+                  src={mod.image}
+                  alt={mod.title}
+                  className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ${
+                    isActive ? "scale-100 brightness-90" : "scale-110 brightness-50 grayscale-[35%]"
                   }`}
-                >
-                  <div className="flex items-center gap-4 min-w-0">
-                    <span
-                      className={`font-mono text-xs font-bold tracking-widest shrink-0 ${
-                        isSelected ? "text-[#D6BE8A]" : "text-[#FDFCF7]/40"
-                      }`}
-                    >
-                      {mod.num}
-                    </span>
+                />
+                {/* Editorial Gradient Scrim */}
+                <div
+                  className={`absolute inset-0 transition-opacity duration-500 ${
+                    isActive
+                      ? "bg-gradient-to-t from-[#0C191A]/95 via-[#0C191A]/35 to-[#0C191A]/20"
+                      : "bg-gradient-to-t from-[#0C191A]/90 via-[#0C191A]/55 to-[#0C191A]/40"
+                  }`}
+                />
+
+                {/* Top Corner Icon & Metric */}
+                <div className="relative z-10 h-full flex flex-col justify-between p-6">
+                  <div className="flex items-center justify-between gap-2">
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                        isSelected
-                          ? "bg-[#D6BE8A] text-[#162A2B]"
-                          : "bg-white/5 text-[#E5E3BC]"
+                      className={`w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md border transition-colors ${
+                        isActive
+                          ? "bg-[#D6BE8A] text-[#162A2B] border-[#FFF5DC]"
+                          : "bg-[#0C191A]/70 text-[#E5E3BC] border-white/20"
                       }`}
                     >
                       <Icon className="w-4 h-4" />
                     </div>
-                    <div className="min-w-0">
-                      <h3
-                        className={`text-sm sm:text-base font-bold truncate ${
-                          isSelected ? "text-[#FDFCF7]" : "text-[#FDFCF7]/80"
-                        }`}
-                      >
+                    {isActive && (
+                      <span className="px-3 py-1 rounded-full bg-[#0C191A]/80 backdrop-blur-md border border-white/15 font-mono text-[10px] font-semibold tracking-widest text-[#D6BE8A]">
+                        {mod.metric}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Collapsed Vertical Title vs Expanded Full Details */}
+                  {isActive ? (
+                    <div className="max-w-md">
+                      <span className="inline-block font-mono text-xs font-bold tracking-[0.2em] text-[#D6BE8A] mb-2">
+                        {mod.num} // {mod.code}
+                      </span>
+                      <h3 className="text-2xl xl:text-3xl font-bold text-[#FDFCF7] leading-tight mb-2.5">
                         {mod.title}
                       </h3>
-                      <p className="text-xs text-[#FDFCF7]/55 truncate mt-0.5">
-                        {mod.tagline}
+                      <p className="text-sm text-[#FDFCF7]/80 leading-relaxed mb-5">
+                        {mod.description}
                       </p>
-                    </div>
-                  </div>
-                  <ArrowRight
-                    className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
-                      isSelected
-                        ? "text-[#D6BE8A] translate-x-0.5"
-                        : "text-[#FDFCF7]/30 group-hover:text-[#FDFCF7]/70"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right 7 Cols: Cinematic Architectural Preview Stage */}
-          <div className="lg:col-span-7">
-            <div className="h-full rounded-3xl overflow-hidden border border-white/15 bg-[#122324] flex flex-col justify-between shadow-2xl">
-              {/* Architectural Visual with Precision Technical HUD Overlay */}
-              <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-[#081112]">
-                <img
-                  key={active.image}
-                  src={active.image}
-                  alt={active.title}
-                  className="w-full h-full object-cover transition-transform duration-700 scale-[1.01]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#122324] via-[#122324]/30 to-transparent" />
-
-                {/* Corner Technical Reticle & Telemetry Readout */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0D1A1B]/85 backdrop-blur-md border border-white/15 text-[10px] font-mono font-semibold tracking-widest text-[#D6BE8A]">
-                    <ActiveIcon className="w-3.5 h-3.5" />
-                    <span>
-                      MODULE {active.num} · {active.code}
-                    </span>
-                  </span>
-
-                  <div className="px-3 py-1.5 rounded-full bg-[#0D1A1B]/85 backdrop-blur-md border border-white/15 text-right">
-                    <span className="block text-[9px] font-mono text-[#FDFCF7]/55 leading-none">
-                      {active.metricLabel}
-                    </span>
-                    <span className="block text-[11px] font-mono font-bold text-[#E5E3BC] mt-0.5 leading-none">
-                      {active.metricValue}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Detail Readout Body */}
-              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[#FDFCF7] mb-2.5">
-                    {active.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#FDFCF7]/75 leading-relaxed mb-6">
-                    {active.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-7">
-                    {active.specs.map((spec) => (
-                      <span
-                        key={spec}
-                        className="px-3 py-1.5 rounded-full bg-[#162A2B] border border-white/15 text-xs font-medium text-[#E5E3BC]"
+                      <Link
+                        href={mod.href}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D6BE8A] text-[#162A2B] hover:bg-[#E5E3BC] text-xs font-bold transition-colors"
                       >
-                        {spec}
+                        <span>สำรวจระบบนี้</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center gap-3 pb-2">
+                      <span
+                        className="font-mono text-[11px] font-bold tracking-[0.22em] text-[#FDFCF7]/80 uppercase whitespace-nowrap"
+                        style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+                      >
+                        {mod.code}
                       </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-5 border-t border-white/10 flex items-center justify-between gap-4">
-                  <span className="text-xs font-mono text-[#FDFCF7]/55">
-                    {active.num} / 06 ARCHITECTURAL SYSTEM
-                  </span>
-                  <Link
-                    href={active.href}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D6BE8A] text-[#162A2B] hover:bg-[#E5E3BC] text-xs font-bold transition-colors"
-                  >
-                    <span>สำรวจรายละเอียดระบบนี้</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                      <span className="font-mono text-xs font-bold text-[#D6BE8A]">
+                        {mod.num}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
-          </div>
+            );
+          })}
+        </div>
+
+        {/* MOBILE & TABLET: Smooth Horizontal Snap Gallery (Easy to Swipe!) */}
+        <div className="lg:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5">
+          {modules.map((mod) => {
+            const Icon = mod.icon;
+            return (
+              <Link
+                key={mod.code}
+                href={mod.href}
+                className="snap-center shrink-0 w-[82vw] sm:w-[360px] rounded-3xl overflow-hidden border border-white/15 bg-[#122324] flex flex-col justify-between shadow-xl"
+              >
+                <div className="relative aspect-[16/11] overflow-hidden">
+                  <img
+                    src={mod.image}
+                    alt={mod.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#122324] via-transparent to-transparent" />
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                    <span className="px-2.5 py-1 rounded-full bg-[#0C191A]/85 text-[#D6BE8A] font-mono text-[10px] font-bold">
+                      {mod.num} · {mod.code}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-[#0C191A]/85 text-[#FDFCF7] font-mono text-[10px]">
+                      {mod.metric}
+                    </span>
+                  </div>
+                </div>
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <Icon className="w-4 h-4 text-[#D6BE8A]" />
+                      <h3 className="text-lg font-bold text-[#FDFCF7]">{mod.title}</h3>
+                    </div>
+                    <p className="text-xs text-[#FDFCF7]/75 leading-relaxed mb-4">
+                      {mod.description}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D6BE8A]">
+                    <span>สำรวจระบบนี้</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

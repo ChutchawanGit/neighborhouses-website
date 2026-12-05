@@ -1,20 +1,20 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  Layers,
   Lightbulb,
-  Minimize2,
   Music,
   Server,
   Shield,
 } from "lucide-react";
+import { BlurFade } from "@/components/magicui/blur-fade";
 
 interface ArchLayer {
   id: string;
   num: string;
+  elevation: string;
   code: string;
   title: string;
   subtitle: string;
@@ -22,13 +22,13 @@ interface ArchLayer {
   specs: string[];
   href: string;
   icon: React.ElementType;
-  surface: string;
 }
 
 const layers: ArchLayer[] = [
   {
     id: "acoustics",
     num: "04",
+    elevation: "+3.40 M · CEILING",
     code: "CEILING & PERIMETER",
     title: "ระบบเสียงฝังฝ้า & AI CCTV 4K",
     subtitle: "ซ่อนลำโพงแนบเนียนกับฝ้าเพดาน พร้อมกล้องตรวจจับรอบบ้าน",
@@ -37,11 +37,11 @@ const layers: ArchLayer[] = [
     specs: ["In-Ceiling Speakers", "4K HDR AI Detection", "Local NVR Storage"],
     href: "/services/audio",
     icon: Music,
-    surface: "bg-[#FAF8F2] border-[#162A2B]/30 text-[#162A2B]",
   },
   {
     id: "lighting",
     num: "03",
+    elevation: "+2.80 M · AMBIANCE",
     code: "AMBIANCE & CLIMATE",
     title: "ระบบแสง Circadian & คุมอุณหภูมิ",
     subtitle: "ปรับแสง สี ม่านไฟฟ้า และแอร์ ERV อัตโนมัติตามช่วงเวลา",
@@ -50,11 +50,11 @@ const layers: ArchLayer[] = [
     specs: ["2200K–5000K Dimming", "Motorized Curtains", "ERV Air & Energy"],
     href: "/services/lighting",
     icon: Lightbulb,
-    surface: "bg-[#E5E3BC] border-[#162A2B]/30 text-[#162A2B]",
   },
   {
     id: "security",
     num: "02",
+    elevation: "+1.20 M · ACCESS",
     code: "ACCESS & SENSORS",
     title: "ระบบความปลอดภัย & เซ็นเซอร์อัจฉริยะ",
     subtitle: "สแกนใบหน้า 3D เซ็นเซอร์ประตู และแจ้งเตือนทันทีเมื่อผิดปกติ",
@@ -63,11 +63,11 @@ const layers: ArchLayer[] = [
     specs: ["3D Face & Biometric", "Presence Sensors", "Instant Alert"],
     href: "/services/security",
     icon: Shield,
-    surface: "bg-[#D6BE8A] border-[#162A2B]/35 text-[#162A2B]",
   },
   {
     id: "backbone",
     num: "01",
+    elevation: "±0.00 M · CORE",
     code: "LOCAL CORE BACKBONE",
     title: "โครงข่าย KNX & Local Hub ภายในบ้าน",
     subtitle: "หัวใจหลักที่ทำให้บ้านทำงานเสถียร < 8ms แม้ไม่มีอินเทอร์เน็ต",
@@ -76,248 +76,144 @@ const layers: ArchLayer[] = [
     specs: ["KNX / Matter / Zigbee", "Zero Monthly Fee", "Offline Failover"],
     href: "/services/automation",
     icon: Server,
-    surface: "bg-[#162A2B] border-[#D6BE8A]/65 text-[#FDFCF7]",
   },
 ];
 
 export function ExplodedHouseSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0.5);
-  const [manualOverride, setManualOverride] = useState(false);
-  const [exploded, setExploded] = useState(true);
   const [selectedId, setSelectedId] = useState<string>("lighting");
-
-  // Scroll-driven 3D explosion choreography on desktop (lg+)
-  useEffect(() => {
-    let rafId = 0;
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = 0;
-        const el = sectionRef.current;
-        if (!el || window.innerWidth < 1024) return;
-        const rect = el.getBoundingClientRect();
-        const totalScrollable = Math.max(1, el.offsetHeight - window.innerHeight);
-        const progress = Math.min(1, Math.max(0, -rect.top / totalScrollable));
-        setScrollProgress(progress);
-
-        if (!manualOverride) {
-          // Bottom-up walkthrough as you scroll: 01 Backbone -> 02 Security -> 03 Lighting -> 04 Acoustics
-          const bottomUp = ["backbone", "security", "lighting", "acoustics"];
-          const idx = Math.min(3, Math.floor(progress * 4));
-          setSelectedId(bottomUp[idx]);
-          setExploded(progress > 0.08);
-        }
-      });
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, [manualOverride]);
 
   const activeLayer = layers.find((l) => l.id === selectedId) ?? layers[1];
   const ActiveIcon = activeLayer.icon;
 
-  // Dynamic 3D spread reacts smoothly to scrollProgress on desktop
-  const dynamicSpread = exploded ? 56 + scrollProgress * 24 : 20;
-  const dynamicRotateZ = -38 + scrollProgress * 8;
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative bg-[#F4F1E9] text-[#2B2B26] border-b border-[#E0DCD1] lg:h-[220vh]"
-    >
-      <div className="lg:sticky lg:top-16 lg:min-h-[calc(100vh-4rem)] flex items-center py-16 md:py-20 overflow-x-clip">
-        <div className="container">
-          {/* Header + Scroll Progress Telemetry */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-3 mb-3">
-                <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#5E6C5B]">
-                  01 // SCROLL-DRIVEN 3D ARCHITECTURE
-                </p>
-                <span className="hidden lg:inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#162A2B]/8 text-[#162A2B] font-mono text-[10px] font-semibold">
-                  SCROLL {Math.round(scrollProgress * 100)}%
-                </span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#2B2B26] leading-[1.28] text-balance">
-                ผ่าโครงสร้าง 4 ชั้นระบบบ้านอัจฉริยะ
-                <span className="block mt-1.5 font-medium text-[#5E6C5B]">
-                  เลื่อนหน้าจอหรือคลิกแต่ละชั้นเพื่อสำรวจงานวิศวกรรม
-                </span>
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setManualOverride(true);
-                setExploded((prev) => !prev);
-              }}
-              className="inline-flex items-center justify-center gap-2 self-start md:self-auto px-5 py-3 rounded-full bg-[#162A2B] text-[#FDFCF7] hover:bg-[#1E3738] text-xs font-semibold tracking-wide shadow-md transition-all cursor-pointer shrink-0"
-            >
-              {exploded ? (
-                <>
-                  <Minimize2 className="w-4 h-4 text-[#D6BE8A]" />
-                  <span>รวมชั้นโครงสร้าง</span>
-                </>
-              ) : (
-                <>
-                  <Layers className="w-4 h-4 text-[#D6BE8A]" />
-                  <span>แยกชั้น 3D</span>
-                </>
-              )}
-            </button>
+    <section className="bg-[#F4F1E9] text-[#2B2B26] py-20 md:py-28 border-b border-[#E0DCD1]">
+      <div className="container">
+        <BlurFade>
+          <div className="max-w-2xl mb-12 md:mb-14">
+            <p className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#5E6C5B] mb-3">
+              01 // ARCHITECTURAL CROSS-SECTION
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#2B2B26] leading-[1.28] text-balance">
+              ผ่าโครงสร้าง 4 ชั้นระบบบ้านอัจฉริยะ
+              <span className="block mt-1.5 font-medium text-[#5E6C5B]">
+                เลือกแต่ละระดับความสูงเพื่อดูงานวางระบบวิศวกรรม
+              </span>
+            </h2>
           </div>
+        </BlurFade>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left 6 Cols: 3D Isometric Architectural Floorplan Stack */}
-            <div className="lg:col-span-6 flex flex-col items-center justify-center">
-              <div
-                className="relative w-full max-w-[360px] sm:max-w-[440px] flex items-center justify-center transition-all duration-300"
-                style={{
-                  height: exploded ? "390px" : "260px",
-                  perspective: "1200px",
-                }}
-              >
-                {layers.map((layer, idx) => {
-                  const Icon = layer.icon;
-                  const isSelected = layer.id === selectedId;
-                  const yPos = (idx - 1.5) * dynamicSpread;
-                  const xShift = isSelected && exploded ? 20 : 0;
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Left 6 Cols: Clean Non-Overlapping Architectural Elevation Tiers */}
+          <div className="lg:col-span-6 relative">
+            {/* Vertical Architectural KNX Conduit Line */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute left-7 top-6 bottom-6 w-[2px] bg-[#E0DCD1]"
+            />
 
-                  return (
-                    <button
-                      key={layer.id}
-                      type="button"
-                      onClick={() => {
-                        setManualOverride(true);
-                        setSelectedId(layer.id);
-                      }}
-                      aria-label={`เลือกชั้น ${layer.num} ${layer.title}`}
-                      className={`absolute w-[235px] h-[150px] sm:w-[285px] sm:h-[175px] rounded-2xl border-2 transition-all duration-500 ease-out cursor-pointer text-left p-4 flex flex-col justify-between shadow-xl overflow-hidden ${
-                        layer.surface
-                      } ${
-                        isSelected
-                          ? "ring-4 ring-[#D6BE8A]/75 shadow-2xl"
-                          : "opacity-85 hover:opacity-100"
-                      }`}
-                      style={{
-                        zIndex: isSelected ? 40 : 20 - idx,
-                        transform: `translate3d(${xShift}px, ${yPos}px, 0) rotateX(55deg) rotateZ(${dynamicRotateZ}deg) scale(${
-                          isSelected ? 1.05 : 0.97
-                        })`,
-                      }}
-                    >
-                      {/* Etched Architectural Floorplan Wireframe SVG */}
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 260 150"
-                        className="pointer-events-none absolute inset-0 w-full h-full opacity-20"
-                        fill="none"
-                      >
-                        <rect x="14" y="14" width="232" height="122" stroke="currentColor" strokeWidth="1.5" />
-                        <line x1="115" y1="14" x2="115" y2="136" stroke="currentColor" strokeWidth="1.2" />
-                        <line x1="115" y1="78" x2="246" y2="78" stroke="currentColor" strokeWidth="1.2" />
-                        <circle cx="64" cy="72" r="14" stroke="currentColor" strokeDasharray="3 3" />
-                        <circle cx="180" cy="46" r="10" stroke="currentColor" strokeDasharray="3 3" />
-                        <circle cx="180" cy="108" r="10" stroke="currentColor" strokeDasharray="3 3" />
-                      </svg>
-
-                      <div className="relative z-10 flex items-center justify-between">
-                        <span className="font-mono text-xs font-bold tracking-widest opacity-85">
-                          LAYER {layer.num}
-                        </span>
-                        <Icon className="w-4 h-4 shrink-0" />
-                      </div>
-                      <div className="relative z-10">
-                        <p className="text-xs sm:text-sm font-bold leading-snug">
-                          {layer.code}
-                        </p>
-                        <div className="mt-1.5 flex gap-1.5">
-                          <span className="h-1 w-9 rounded-full bg-current opacity-65" />
-                          <span className="h-1 w-4 rounded-full bg-current opacity-35" />
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Layer Pills + Scroll Step Rail */}
-              <div className="grid grid-cols-4 gap-2 w-full max-w-md mt-4">
-                {layers
-                  .slice()
-                  .reverse()
-                  .map((layer) => {
-                    const isSelected = layer.id === selectedId;
-                    return (
-                      <button
-                        key={layer.id}
-                        type="button"
-                        onClick={() => {
-                          setManualOverride(true);
-                          setSelectedId(layer.id);
-                        }}
-                        className={`py-2 px-2 rounded-xl text-xs font-mono font-semibold border transition-all cursor-pointer ${
+            <div className="flex flex-col gap-3.5">
+              {layers.map((layer) => {
+                const Icon = layer.icon;
+                const isSelected = layer.id === selectedId;
+                return (
+                  <button
+                    key={layer.id}
+                    type="button"
+                    onClick={() => setSelectedId(layer.id)}
+                    className={`relative z-10 w-full text-left rounded-2xl p-5 sm:p-6 border transition-all duration-300 cursor-pointer flex items-center justify-between gap-4 ${
+                      isSelected
+                        ? "bg-[#162A2B] text-[#FDFCF7] border-[#162A2B] shadow-xl translate-x-1"
+                        : "bg-[#FAF8F2] text-[#2B2B26] border-[#E0DCD1] hover:border-[#162A2B]/40 hover:bg-white"
+                    }`}
+                  >
+                    <div className="flex items-center gap-4 min-w-0">
+                      <div
+                        className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                           isSelected
-                            ? "bg-[#162A2B] text-[#E5E3BC] border-[#162A2B] shadow-sm"
-                            : "bg-[#FAF8F2] text-[#5A5A52] border-[#E0DCD1] hover:border-[#162A2B]/35"
+                            ? "bg-[#D6BE8A] text-[#162A2B]"
+                            : "bg-[#F4F1E9] text-[#162A2B] border border-[#E0DCD1]"
                         }`}
                       >
-                        L{layer.num}
-                      </button>
-                    );
-                  })}
-              </div>
-            </div>
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          <span
+                            className={`font-mono text-[10px] font-bold tracking-widest uppercase ${
+                              isSelected ? "text-[#D6BE8A]" : "text-[#5E6C5B]"
+                            }`}
+                          >
+                            LAYER {layer.num} · {layer.elevation}
+                          </span>
+                        </div>
+                        <h3 className="text-base sm:text-lg font-bold leading-snug truncate">
+                          {layer.title}
+                        </h3>
+                      </div>
+                    </div>
 
-            {/* Right 6 Cols: Engineering Spec Inspector */}
-            <div className="lg:col-span-6">
-              <div className="rounded-3xl bg-[#FAF8F2] border border-[#E0DCD1] p-7 sm:p-10 shadow-sm">
-                <div className="flex items-center justify-between gap-3 mb-5">
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#162A2B] text-[#E5E3BC] text-[11px] font-mono font-semibold tracking-wider">
+                    <ArrowRight
+                      className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
+                        isSelected
+                          ? "text-[#D6BE8A] translate-x-1"
+                          : "text-[#5E6C5B]/60"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right 6 Cols: Architectural Spec Inspector Card */}
+          <div className="lg:col-span-6">
+            <div className="h-full rounded-3xl bg-[#FAF8F2] border border-[#E0DCD1] p-7 sm:p-10 shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-6">
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#162A2B] text-[#E5E3BC] text-[11px] font-mono font-semibold tracking-wider">
                     LAYER {activeLayer.num} · {activeLayer.code}
                   </span>
-                  <div className="w-10 h-10 rounded-xl bg-[#F4F1E9] border border-[#E0DCD1] text-[#162A2B] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-2xl bg-[#F4F1E9] border border-[#E0DCD1] text-[#162A2B] flex items-center justify-center">
                     <ActiveIcon className="w-5 h-5" />
                   </div>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#2B2B26] leading-[1.3] mb-2">
+                <p className="text-xs font-mono text-[#5E6C5B] mb-2">
+                  ELEVATION {activeLayer.elevation}
+                </p>
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#2B2B26] leading-[1.3] mb-3">
                   {activeLayer.title}
                 </h3>
                 <p className="text-sm font-medium text-[#5E6C5B] mb-4">
                   {activeLayer.subtitle}
                 </p>
-                <p className="text-sm sm:text-base text-[#5A5A52] leading-relaxed mb-6">
+                <p className="text-sm sm:text-base text-[#5A5A52] leading-relaxed mb-7">
                   {activeLayer.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mb-7">
+                <div className="flex flex-wrap gap-2 mb-8">
                   {activeLayer.specs.map((spec) => (
                     <span
                       key={spec}
-                      className="px-3 py-1.5 rounded-full bg-[#F4F1E9] border border-[#E0DCD1] text-xs font-medium text-[#2B2B26]"
+                      className="px-3.5 py-1.5 rounded-full bg-[#F4F1E9] border border-[#E0DCD1] text-xs font-semibold text-[#2B2B26]"
                     >
                       {spec}
                     </span>
                   ))}
                 </div>
+              </div>
 
-                <div className="pt-5 border-t border-[#E0DCD1] flex items-center justify-between">
-                  <Link
-                    href={activeLayer.href}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#162A2B] hover:underline"
-                  >
-                    <span>ดูรายละเอียดทางวิศวกรรมของชั้นนี้</span>
-                    <ArrowRight className="w-4 h-4 text-[#5E6C5B]" />
-                  </Link>
-                </div>
+              <div className="pt-5 border-t border-[#E0DCD1] flex items-center justify-between">
+                <span className="text-xs font-mono text-[#5A5A52]">
+                  {activeLayer.num} / 04 ARCHITECTURE TIER
+                </span>
+                <Link
+                  href={activeLayer.href}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#162A2B] hover:underline"
+                >
+                  <span>ดูสเปควิศวกรรม</span>
+                  <ArrowRight className="w-4 h-4 text-[#5E6C5B]" />
+                </Link>
               </div>
             </div>
           </div>
