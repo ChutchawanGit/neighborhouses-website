@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ShieldCheck, Phone, Mail, MapPin } from "lucide-react";
+import { BrandLogo } from "@/components/layout/brand-logo";
 
 const companyLinks = [
   { name: "หน้าแรก", href: "/" },
@@ -34,19 +35,7 @@ export function Footer() {
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-10 pb-10 md:pb-14 border-b border-white/10">
           {/* Brand & Credentials Column */}
           <div className="col-span-2 lg:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 rounded-full bg-[#E5E3BC] text-[#162A2B] flex items-center justify-center font-bold text-sm">
-                NH
-              </div>
-              <div>
-                <span className="text-lg font-semibold tracking-tight text-[#FDFCF7] block leading-none">
-                  Neighbor Houses
-                </span>
-                <span className="text-[10px] tracking-[0.18em] uppercase text-[#E5E3BC]/80 mt-1 block">
-                  Architectural Smart Living
-                </span>
-              </div>
-            </Link>
+            <BrandLogo size="md" subtitle="Architectural Smart Living" className="mb-4" />
 
             <p className="text-xs sm:text-sm text-[#FDFCF7]/75 leading-relaxed max-w-sm mb-5">
               ผู้เชี่ยวชาญด้านการออกแบบและติดตั้งระบบบ้านอัจฉริยะมาตรฐานวิศวกรรม (KNX · Matter · HomeKit) เสถียรระดับ Local-First

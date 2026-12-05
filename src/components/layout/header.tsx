@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Phone } from "lucide-react";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
+import { BrandLogo } from "@/components/layout/brand-logo";
 
 const navLinks = [
   { name: "บริการ", href: "/services" },
@@ -30,14 +31,7 @@ export function Header() {
       <ScrollProgress />
       <div className="container h-16 md:h-[72px] flex items-center justify-between gap-6">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="w-8 h-8 rounded-full bg-[#E5E3BC] text-[#162A2B] flex items-center justify-center font-bold text-xs tracking-tight transition-transform group-hover:scale-105">
-            NH
-          </div>
-          <span className="font-semibold text-base tracking-tight text-[#FDFCF7]">
-            Neighbor Houses
-          </span>
-        </Link>
+        <BrandLogo />
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-8">

@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-  <rect width="100" height="100" rx="20" fill="#00bbb4"/>
-  <g transform="translate(20, 20)">
-    <path d="M30 0L0 25V60H20V40H40V60H60V25L30 0Z" fill="#222"/>
-    <circle cx="45" cy="25" r="5" fill="#222"/>
-    <path d="M20 48H40V60H20V48Z" fill="#00bbb4"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="32" fill="#162A2B"/>
+  <circle cx="32" cy="32" r="24" fill="#E5E3BC"/>
+  <text x="32" y="38.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="18" letter-spacing="-0.5" fill="#162A2B">NH</text>
 </svg>
